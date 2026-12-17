@@ -3,7 +3,9 @@
 Proyecto desarrollado en el curso de **Ingeniería de Software — Grupo 3**. Consiste en una aplicación web full stack que digitaliza y centraliza la gestión académica, administrativa y financiera de un colegio de educación secundaria.
 
 **Aplicación desplegada (frontend):** <https://proyecto-ingesoft-g3-olive.vercel.app/iniciar-sesion>
+
 **Repositorio BackEnd:** <https://github.com/MatyMaldo/Backend-Ingesoft---G3>
+
 **Repositorio FrontEnd:** <https://github.com/MatyMaldo/Proyecto-Ingesoft---G3>
 
 ---
