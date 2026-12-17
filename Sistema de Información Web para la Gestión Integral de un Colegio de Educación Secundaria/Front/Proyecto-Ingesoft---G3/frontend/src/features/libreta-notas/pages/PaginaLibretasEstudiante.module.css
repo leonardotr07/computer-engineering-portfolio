@@ -1,0 +1,114 @@
+/* Mismo patrón que Pagos, Usuarios y Matrículas: la página ocupa el alto del área principal y solo la zona de
+   tarjetas se desplaza por dentro; el detalle de una libreta se abre en un diálogo. */
+.pagina {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espacio-3);
+}
+
+@media (min-width: 768px) {
+  .pagina {
+    flex: 1 1 auto;
+    min-height: 0;
+  }
+
+  .pagina > * {
+    flex-shrink: 0;
+  }
+
+  .pagina > .zonaLibretas,
+  .pagina > .tarjetaResultados {
+    flex: 1 1 auto;
+    min-height: 12rem;
+  }
+}
+
+.cabecera {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--espacio-3);
+}
+
+.textoCabecera {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--espacio-1) var(--espacio-3);
+  min-width: 0;
+}
+
+.titulo {
+  margin: 0;
+  font-size: var(--texto-titulo);
+  font-weight: var(--peso-negrita);
+  color: var(--color-texto);
+}
+
+.descripcion {
+  margin: 0;
+  font-size: var(--texto-sm);
+  color: var(--color-texto-suave);
+}
+
+.filtros {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: var(--espacio-3) var(--espacio-4);
+}
+
+/* Contenedor de los estados de carga, vacío y error. */
+.tarjetaResultados {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  overflow-y: auto;
+  background: var(--color-superficie);
+  border: 1px solid var(--color-borde);
+  border-radius: var(--radio-lg);
+  box-shadow: var(--sombra-sm);
+}
+
+/* Las tarjetas de libreta son ya tarjetas: no se envuelven en otra. */
+.zonaLibretas {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  overflow-y: auto;
+  padding: var(--espacio-1) var(--espacio-1) var(--espacio-4);
+}
+
+/* Un año tiene 4 bimestres: son 4 rectángulos estirados a lo ancho, uno bajo otro. En escritorio se reparten el alto
+   disponible para no dejar el resto de la pantalla vacía. */
+@media (min-width: 768px) {
+  .zonaLibretas > .rejilla {
+    flex: 1 1 auto;
+    grid-auto-rows: minmax(7rem, 1fr);
+  }
+}
+
+.rejilla {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--espacio-3);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* Cada tarjeta ocupa toda la altura de su fila. */
+.rejilla > li {
+  display: flex;
+}
+
+.rejilla > li > * {
+  flex: 1 1 auto;
+}
+
+@media (max-width: 640px) {
+  .filtros > * {
+    flex: 1 1 100%;
+  }
+}

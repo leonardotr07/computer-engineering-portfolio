@@ -1,0 +1,199 @@
+/* La fuente Inter se carga desde index.html (preconnect + <link>), no con @import, para no encadenar peticiones. */
+
+:root {
+  /* Marca y neutros */
+  /* Paleta recoloreada a los valores exactos de docs/gui/GUI-estandar.md §1 (shell.md §20.2,
+     2026-11-01). Los nombres de los tokens no cambian: solo el valor hexadecimal. */
+  --color-marca: #00236F;
+  --color-marca-borde: rgba(255, 255, 255, 0.10);
+  --color-marca-hover: rgba(255, 255, 255, 0.08);
+  --color-marca-activo: #0058BE;
+  --color-marca-icono-fondo: rgba(255, 255, 255, 0.10);
+  --color-marca-texto: #FFFFFF;
+  --color-marca-texto-suave: #C9D5F2;
+  --color-marca-seccion: #9DB0E0;
+  --color-primario: #00236F;
+  --color-primario-intenso: #0058BE;
+  --color-fondo: #F8F9FF;
+  --color-superficie: #FFFFFF;
+  --color-superficie-suave: #F1F4F9;
+  --color-borde: #E3E8F0;
+  --color-borde-fuerte: #CBD5E1;
+  --color-texto: #121C2A;
+  --color-texto-secundario: #334155;
+  --color-texto-suave: #64748B;
+  --color-foco: #0058BE;
+  --color-notificacion: #BA1A1A;
+  --color-marca-acento: #60A5FA;
+
+  /* Estados (insignias de cabecera) */
+  --color-exito-fondo: #ECFDF3;
+  --color-exito-borde: #BBEFCF;
+  --color-exito-texto: #15803D;
+  --color-peligro-fondo: #FEF2F2;
+  --color-peligro-borde: #FCC9C9;
+  --color-peligro-texto: #BA1A1A;
+  --color-peligro-acento: #F8B4B4;
+  /* Íconos de estado sobre fondo oscuro (notificaciones flotantes). */
+  --color-exito-claro: #4ADE80;
+  --color-peligro-claro: #F87171;
+
+  /* Cifras de la barra de resumen */
+  --color-cifra-azul-marino: #00236F;
+  --color-cifra-azul: #0058BE;
+  --color-cifra-violeta: #7C3AED;
+  --color-cifra-verde: #16A34A;
+  --color-cifra-roja: #BA1A1A;
+  --color-cifra-naranja: #D97706;
+
+  /* Estados de botón/chip (shell.md §20.3): hover = 88% color + 12% blanco,
+     active = 80% color + 20% negro, fondo suave = 8%/16% del color sobre blanco. */
+  --color-accion: #0058BE;
+  --color-accion-suave: #EBF2FA;
+  --color-accion-suave-activo: #D6E4F5;
+  --color-primario-hover: #1F3D80;
+  --color-primario-activo: #001C59;
+  --color-peligro: #BA1A1A;
+  --color-peligro-hover: #C23636;
+  --color-peligro-activo: #951515;
+
+  /* Tonos de módulo / tipo de error */
+  --tono-verde-fondo: #ECFDF3;
+  --tono-verde-borde: #BBEFCF;
+  --tono-verde-texto: #15803D;
+
+  --tono-azul-fondo: #EAF2FE;
+  --tono-azul-borde: #BCD4F8;
+  --tono-azul-texto: #1D4ED8;
+
+  --tono-violeta-fondo: #F3EEFE;
+  --tono-violeta-borde: #D6C7FB;
+  --tono-violeta-texto: #6D28D9;
+
+  --tono-ambar-fondo: #FFF7E0;
+  --tono-ambar-borde: #F5D27A;
+  --tono-ambar-texto: #B45309;
+
+  --tono-turquesa-fondo: #E7F8F5;
+  --tono-turquesa-borde: #A8E2D6;
+  --tono-turquesa-texto: #0F766E;
+
+  --tono-indigo-fondo: #EEF0FE;
+  --tono-indigo-borde: #C7CCF9;
+  --tono-indigo-texto: #4338CA;
+
+  --tono-gris-fondo: #F1F4F9;
+  --tono-gris-borde: #D5DCE6;
+  --tono-gris-texto: #475569;
+
+  --tono-rosa-fondo: #FDEEF6;
+  --tono-rosa-borde: #F6C2DE;
+  --tono-rosa-texto: #BE185D;
+
+  --tono-rojo-fondo: #FEF2F2;
+  --tono-rojo-borde: #FCC9C9;
+  --tono-rojo-texto: #B91C1C;
+
+  --tono-cian-fondo: #E6F6FB;
+  --tono-cian-borde: #9FD8EA;
+  --tono-cian-texto: #0E7490;
+
+  /* Tonos neutros nuevos para TONOS_MODULO / TONOS_TIPO_ERROR (shell.md §20.4, 2026-11-01):
+     verde, ámbar y rojo quedan reservados para estados de negocio. */
+  --tono-marino-fondo: #E6EAF4;
+  --tono-marino-borde: #B3BEDD;
+  --tono-marino-texto: #00236F;
+
+  --tono-acero-fondo: #EAF0F5;
+  --tono-acero-borde: #BFD0DE;
+  --tono-acero-texto: #2F5672;
+
+  --tono-ciruela-fondo: #F5EFF7;
+  --tono-ciruela-borde: #DCCBE3;
+  --tono-ciruela-texto: #6B3F7D;
+
+  /* Avatar de usuario en tablas */
+  --color-avatar-fondo: #F6EBD3;
+  --color-avatar-borde: #E6D2A6;
+  --color-avatar-texto: #7A5410;
+
+  /* Tipografía: escala normativa de docs/gui/GUI-estandar.md §2, columna "Texto normativo"
+     (shell.md §20.6, 2026-11-01). --texto-sm (13 px) se eliminó: todos sus usos se
+     sustituyeron por --texto-xs o --texto-md según la regla de §20.6. */
+  --fuente-base: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --texto-xs: 0.75rem;
+  --interlineado-xs: 1rem;
+  --texto-md: 0.875rem;
+  --interlineado-md: 1.25rem;
+  --texto-base: 1rem;
+  --interlineado-base: 1.5rem;
+  --texto-lg: 1.125rem;
+  --interlineado-lg: 1.75rem;
+  --texto-xl: 1.5rem;
+  --interlineado-xl: 2rem;
+  --texto-titulo: 2rem;
+  --interlineado-titulo: 2.5rem;
+  --peso-normal: 400;
+  --peso-medio: 500;
+  --peso-seminegrita: 600;
+  --peso-negrita: 700;
+  --espaciado-letra-ancho: 0.06em;
+  --interlineado: 1.5;
+
+  /* Espaciado: --espacio-3, --espacio-5 y --espacio-10 quedan deprecados (shell.md §20.5,
+     2026-11-01): no se usan en código nuevo. Se migran página por página eligiendo entre
+     --espacio-2/--espacio-4 (--espacio-3) o --espacio-4/--espacio-6 (--espacio-5) o
+     --espacio-6/--espacio-8 (--espacio-10) según el criterio del plan; se eliminan cuando
+     no quede ningún uso. */
+  --espacio-1: 4px;
+  --espacio-2: 8px;
+  --espacio-3: 12px;
+  --espacio-4: 16px;
+  --espacio-5: 20px;
+  --espacio-6: 24px;
+  --espacio-8: 32px;
+  --espacio-10: 40px;
+
+  /* Radios, sombras, medidas y movimiento */
+  --radio-sm: 8px;
+  --radio-md: 10px;
+  --radio-lg: 12px;
+  --radio-pildora: 999px;
+  --sombra-sm: 0 1px 2px rgba(15, 23, 42, 0.04);
+  --sombra-lg: 0 12px 32px rgba(15, 23, 42, 0.18);
+  --velo: rgba(15, 23, 42, 0.45);
+  --ancho-barra-lateral: 260px;
+  --alto-barra-superior: 72px;
+  /* Flecha de los <select> propios (mismo gris que --color-texto-suave); un data URI no admite var(). */
+  --flecha-select: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%2364748B' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+  --alto-fila-tabla: 48px;
+  --tactil-min: 44px;
+  /* Ancho de los selectores y campos de fecha de los filtros (Auditorías, Log de errores, Usuarios,
+     Horarios y Consulta de horarios). Cabe "1er Grado de Secundaria" sin recortarlo. En móvil ocupan todo el ancho. */
+  --ancho-selector-filtro: 14rem;
+  --transicion: 180ms ease;
+  --ancho-panel-detalle: 480px;
+  --borde-acento: 3px;
+  --tamano-logo: 56px;
+  --tamano-recuadro-icono: 36px;
+  --tamano-avatar: 40px;
+  --tamano-avatar-sm: 32px;
+  --ancho-aviso: 480px;
+  --ancho-tarjeta-login: 600px;
+  --tamano-logo-grande: 96px;
+  --opacidad-deshabilitado: 0.5;
+
+  /* Capas (z-index) */
+  --capa-barra-superior: 10;
+  --capa-velo: 30;
+  --capa-cajon: 40;
+  --capa-panel: 50;
+  --capa-menu: 60;
+  --capa-notificacion: 99999;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --transicion: 0ms linear;
+  }
+}

@@ -1,0 +1,310 @@
+.raiz {
+  display: contents;
+}
+
+.contenedorTabla {
+  display: block;
+}
+
+/* Escritorio: la tabla es la única zona con desplazamiento vertical (encabezado fijo); la página no. */
+@media (min-width: 768px) {
+  .raiz {
+    display: flex;
+    flex: 1 1 auto;
+    flex-direction: column;
+    min-height: 0;
+  }
+
+  .contenedorTabla {
+    flex: 1 1 auto;
+    min-height: 0;
+    overflow: auto;
+  }
+
+  .tabla thead th {
+    position: sticky;
+    top: 0;
+    z-index: 1;
+  }
+}
+
+/* Anchos repartidos en porcentaje (layout fijo): así ninguna columna absorbe todo el espacio
+   sobrante y "Detalle" queda cerca de "Descripción". Por debajo de 720px la tabla se desplaza
+   horizontalmente dentro de `.contenedorTabla`. */
+.tabla {
+  width: 100%;
+  min-width: 760px;
+  table-layout: fixed;
+  border-collapse: collapse;
+}
+
+.tabla thead th:nth-child(1) { width: 15%; }
+.tabla thead th:nth-child(2) { width: 20%; }
+.tabla thead th:nth-child(3) { width: 15%; }
+.tabla thead th:nth-child(4) { width: 16%; }
+.tabla thead th:nth-child(5) { width: 27%; }
+.tabla thead th:nth-child(6) { width: 7%; }
+
+.tabla thead th {
+  padding: var(--espacio-3);
+  text-align: left;
+  font-size: var(--texto-xs);
+  font-weight: var(--peso-seminegrita);
+  letter-spacing: var(--espaciado-letra-ancho);
+  text-transform: uppercase;
+  color: var(--color-texto-secundario);
+  background: var(--color-superficie-suave);
+  border-bottom: 1px solid var(--color-borde);
+  white-space: nowrap;
+}
+
+.tabla tbody td {
+  /* Alto fijo para todas las filas, igual que Usuarios, Matrículas y Pagos (42 px; 48 px en pantallas altas). */
+  height: 42px;
+  padding: var(--espacio-1) var(--espacio-3);
+  text-align: left;
+  font-size: var(--texto-md);
+  color: var(--color-texto);
+  border-bottom: 1px solid var(--color-borde);
+  vertical-align: middle;
+}
+
+/* Columna "Detalle": contenido centrado, para que el ícono no quede pegado al borde
+   (docs/planes/auditorias.md §10). */
+.tabla thead th:last-child,
+.tabla tbody td:last-child {
+  text-align: center;
+  white-space: nowrap;
+}
+
+.fila {
+  cursor: pointer;
+  transition: background var(--transicion);
+}
+
+.fila:hover {
+  background: var(--color-superficie-suave);
+}
+
+.fila:focus-within {
+  outline: 2px solid var(--color-foco);
+  outline-offset: -2px;
+  background: var(--color-superficie-suave);
+}
+
+.fila:last-child td {
+  border-bottom: 0;
+}
+
+/* MASTER.md no define un token de opacidad; valor local para el estado de
+   refiltrado (docs/planes/auditorias.md §5, "Refiltrado"). */
+.filasAtenuadas {
+  opacity: 0.6;
+  transition: opacity var(--transicion);
+}
+
+.celdaFecha,
+.fechaTarjeta {
+  display: inline-flex;
+  align-items: baseline;
+  gap: var(--espacio-2);
+  white-space: nowrap;
+}
+
+.fecha {
+  font-weight: var(--peso-seminegrita);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  color: var(--color-texto);
+}
+
+.hora {
+  font-size: var(--texto-md);
+  font-variant-numeric: tabular-nums;
+  color: var(--color-texto-suave);
+}
+
+.celdaUsuario {
+  display: flex;
+  align-items: center;
+  gap: var(--espacio-3);
+  min-width: 0;
+}
+
+.bloqueUsuario {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  line-height: 1.2;
+}
+
+/* Nombre y rol en una línea cada uno: si no caben se cortan con «…» (el nombre completo está en el detalle). */
+.nombreUsuario {
+  overflow: hidden;
+  font-weight: var(--peso-seminegrita);
+  color: var(--color-texto);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.celdaRol {
+  overflow: hidden;
+  font-size: var(--texto-xs);
+  font-weight: var(--peso-normal);
+  color: var(--color-texto-suave);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* La descripción va en una sola línea (el resto se recorta con «…»); el texto completo está en el tooltip y en el
+   detalle. Así todas las filas miden lo mismo. */
+.celdaDescripcion {
+  overflow: hidden;
+}
+
+.descripcionTexto {
+  display: block;
+  overflow: hidden;
+  font-size: var(--texto-md);
+  font-weight: var(--peso-normal);
+  color: var(--color-texto);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.botonHistorial {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  min-height: 32px;
+  height: 32px;
+  padding: 0;
+  color: var(--color-accion);
+  background: none;
+  border: 0;
+  border-radius: var(--radio-md);
+  cursor: pointer;
+}
+
+.botonHistorial:hover {
+  background: var(--color-accion-suave);
+}
+
+.botonHistorial:active {
+  background: var(--color-accion-suave-activo);
+}
+
+.botonHistorial:focus-visible {
+  outline: 2px solid var(--color-foco);
+  outline-offset: 2px;
+}
+
+.listaTarjetas {
+  display: none;
+  flex-direction: column;
+  gap: var(--espacio-3);
+  margin: 0;
+  padding: var(--espacio-4);
+  list-style: none;
+}
+
+.tarjeta {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espacio-3);
+  width: 100%;
+  min-height: var(--tactil-min);
+  padding: var(--espacio-4);
+  font: inherit;
+  font-weight: var(--peso-normal);
+  color: var(--color-texto);
+  text-align: left;
+  background: var(--color-superficie);
+  border: 1px solid var(--color-borde);
+  border-radius: var(--radio-md);
+  cursor: pointer;
+  transition: background var(--transicion), border-color var(--transicion);
+}
+
+.tarjeta:hover {
+  background: var(--color-superficie-suave);
+}
+
+.tarjeta:focus-visible {
+  outline: 2px solid var(--color-foco);
+  outline-offset: 2px;
+}
+
+.filaSuperiorTarjeta {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--espacio-2);
+}
+
+.insigniasTarjeta {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: var(--espacio-2);
+}
+
+.filaUsuarioTarjeta {
+  display: flex;
+  align-items: center;
+  gap: var(--espacio-3);
+}
+
+.bloqueUsuarioTarjeta {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.descripcionTarjeta {
+  font-size: var(--texto-md);
+  font-weight: var(--peso-seminegrita);
+  color: var(--color-texto);
+}
+
+.filaInferiorTarjeta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--espacio-2);
+}
+
+.pistaHistorial {
+  font-size: var(--texto-md);
+  font-weight: var(--peso-seminegrita);
+  color: var(--color-primario);
+  white-space: nowrap;
+}
+
+/* Pantalla alta: hay espacio de sobra, así que las filas recuperan la altura holgada del estándar GUI (48 px). */
+@media (min-width: 768px) and (min-height: 860px) {
+  .tabla tbody td {
+    height: 48px;
+  }
+
+  .tabla thead th {
+    padding: var(--espacio-3) var(--espacio-4);
+  }
+
+  .botonHistorial {
+    width: 36px;
+    min-height: 36px;
+    height: 36px;
+  }
+}
+
+@media (max-width: 767px) {
+  .contenedorTabla {
+    display: none;
+  }
+
+  .listaTarjetas {
+    display: flex;
+  }
+}

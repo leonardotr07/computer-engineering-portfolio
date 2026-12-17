@@ -1,0 +1,119 @@
+.etiqueta {
+  display: block;
+  margin: 0 0 var(--espacio-2);
+  font-size: var(--texto-md);
+  font-weight: var(--peso-medio);
+  color: var(--color-texto);
+}
+
+.ayuda {
+  margin: 0 0 var(--espacio-2);
+  font-size: var(--texto-md);
+  color: var(--color-texto-suave);
+}
+
+.contenedor {
+  position: relative;
+  display: flex;
+  align-items: center;
+  width: 100%;
+}
+
+.campo,
+.campoSinOjo {
+  width: 100%;
+  min-height: var(--tactil-min);
+  padding-block: var(--espacio-2);
+  font-size: var(--texto-base);
+  color: var(--color-texto);
+  background: var(--color-superficie);
+  border: 1px solid var(--color-borde);
+  border-radius: var(--radio-md);
+}
+
+.campo {
+  padding-inline-start: var(--espacio-4);
+  padding-inline-end: calc(var(--espacio-4) + var(--tactil-min));
+}
+
+.campoSinOjo {
+  padding-inline: var(--espacio-4);
+}
+
+/* Edge/Windows dibuja su propio ojo nativo en los campos de contraseña con texto y foco.
+   Se oculta para que solo se vea el botón de la aplicación (o ninguno, en "Confirmar contraseña"). */
+.campo::-ms-reveal,
+.campoSinOjo::-ms-reveal {
+  display: none;
+}
+
+.campo:hover,
+.campoSinOjo:hover {
+  border-color: var(--color-borde-fuerte);
+}
+
+.campo:focus,
+.campo:focus-visible,
+.campoSinOjo:focus,
+.campoSinOjo:focus-visible {
+  outline: 2px solid var(--color-foco);
+  outline-offset: 2px;
+  border-color: var(--color-foco);
+}
+
+.campo[aria-invalid='true'],
+.campoSinOjo[aria-invalid='true'] {
+  border-color: var(--color-peligro);
+  background: var(--color-peligro-fondo);
+}
+
+.botonOjo {
+  position: absolute;
+  right: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--tactil-min);
+  height: var(--tactil-min);
+  padding: 0;
+  background: transparent;
+  color: var(--color-texto-secundario);
+  border: 0;
+  border-radius: var(--radio-md);
+  cursor: pointer;
+}
+
+.botonOjo:hover {
+  color: var(--color-texto);
+}
+
+.botonOjo:active {
+  color: var(--color-texto);
+  background: var(--color-superficie-suave);
+}
+
+.botonOjo:focus-visible {
+  outline: 2px solid var(--color-foco);
+  outline-offset: 2px;
+}
+
+.listaErrores {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espacio-1);
+  margin: var(--espacio-2) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.mensajeError {
+  display: flex;
+  align-items: center;
+  gap: var(--espacio-1);
+  font-size: var(--texto-md);
+  color: var(--color-peligro-texto);
+}
+
+.iconoError {
+  flex-shrink: 0;
+}

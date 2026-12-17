@@ -1,0 +1,539 @@
+/* Contenido de los diálogos de pagos que muestran datos (compromisos, pagos y detalle). Los campos de los
+   formularios están en shared/styles/camposDialogo.module.css. Todo con los tokens de shared/styles/tokens.css. */
+
+.metaAlumno {
+  margin: 0;
+  font-size: var(--texto-md);
+  color: var(--color-texto-secundario);
+}
+
+.avisoOk,
+.avisoError {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--espacio-2);
+  margin: 0;
+  padding: var(--espacio-3) var(--espacio-4);
+  font-size: var(--texto-md);
+  border-radius: var(--radio-md);
+}
+
+.avisoOk {
+  color: var(--color-exito-texto);
+  background: var(--color-exito-fondo);
+  border: 1px solid var(--color-exito-borde);
+}
+
+.avisoError {
+  color: var(--color-peligro-texto);
+  background: var(--color-peligro-fondo);
+  border: 1px solid var(--color-peligro-borde);
+}
+
+.listaCompromisos {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espacio-4);
+}
+
+.compromisoCard {
+  overflow: hidden;
+  background: var(--color-superficie);
+  border: 1px solid var(--color-borde);
+  border-radius: var(--radio-lg);
+}
+
+.compromisoCabecera {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--espacio-3);
+  padding: var(--espacio-3) var(--espacio-4);
+  background: var(--color-superficie-suave);
+  border-bottom: 1px solid var(--color-borde);
+}
+
+.compromisoEtiqueta {
+  margin: 0 0 2px;
+  font-size: var(--texto-xs);
+  font-weight: var(--peso-seminegrita);
+  letter-spacing: var(--espaciado-letra-ancho);
+  text-transform: uppercase;
+  color: var(--color-texto-suave);
+}
+
+.compromisoTitulo {
+  margin: 0;
+  font-size: var(--texto-base);
+  font-weight: var(--peso-seminegrita);
+  color: var(--color-texto);
+}
+
+.compromisoMeta {
+  margin: var(--espacio-1) 0 0;
+  font-size: var(--texto-md);
+  color: var(--color-texto-secundario);
+}
+
+.compromisoCuerpo {
+  padding: var(--espacio-3) var(--espacio-4);
+}
+
+.sinPagos {
+  margin: 0;
+  padding: var(--espacio-2) 0;
+  font-size: var(--texto-md);
+  color: var(--color-texto-suave);
+}
+
+/* Aviso preventivo (ámbar, GUI §1): por qué las acciones sobre los pagos están bloqueadas. */
+.notaBloqueo {
+  margin: 0 0 var(--espacio-3);
+  padding: var(--espacio-2) var(--espacio-3);
+  font-size: var(--texto-md);
+  color: var(--tono-ambar-texto);
+  background: var(--tono-ambar-fondo);
+  border: 1px solid var(--tono-ambar-borde);
+  border-radius: var(--radio-md);
+}
+
+.tablaContenedor {
+  overflow-x: auto;
+  border: 1px solid var(--color-borde);
+  border-radius: var(--radio-md);
+}
+
+.tabla {
+  width: 100%;
+  min-width: 44rem;
+  table-layout: fixed;
+  border-collapse: collapse;
+  font-size: var(--texto-md);
+}
+
+/* Anchos por columna: fecha, monto (alineado a la derecha, como las cifras), estado, comprobante y acciones. */
+.tabla th:nth-child(1),
+.tabla td:nth-child(1) {
+  width: 15%;
+  white-space: nowrap;
+}
+
+.tabla th:nth-child(2),
+.tabla td:nth-child(2) {
+  width: 15%;
+  text-align: right;
+}
+
+.tabla th:nth-child(3),
+.tabla td:nth-child(3) {
+  width: 15%;
+}
+
+.tabla th:nth-child(4),
+.tabla td:nth-child(4) {
+  width: 18%;
+}
+
+.tabla th:nth-child(5),
+.tabla td:nth-child(5) {
+  width: 37%;
+}
+
+.tabla th:nth-child(5) {
+  text-align: center;
+}
+
+.tabla th {
+  padding: var(--espacio-3) var(--espacio-4);
+  font-size: var(--texto-xs);
+  font-weight: var(--peso-seminegrita);
+  letter-spacing: var(--espaciado-letra-ancho);
+  text-align: left;
+  text-transform: uppercase;
+  white-space: nowrap;
+  color: var(--color-texto-secundario);
+  background: var(--color-superficie-suave);
+  border-bottom: 1px solid var(--color-borde);
+}
+
+.tabla td {
+  padding: var(--espacio-2) var(--espacio-4);
+  vertical-align: middle;
+  color: var(--color-texto);
+  border-bottom: 1px solid var(--color-borde);
+}
+
+.tabla tr:last-child td {
+  border-bottom: 0;
+}
+
+.monto {
+  font-weight: var(--peso-seminegrita);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  color: var(--color-texto);
+}
+
+.acciones {
+  display: flex;
+  flex-wrap: nowrap;
+  justify-content: center;
+  gap: var(--espacio-2);
+}
+
+.botonAccion,
+.botonDetalle {
+  min-height: 32px;
+  padding: 0 var(--espacio-3);
+  font: inherit;
+  font-size: var(--texto-md);
+  font-weight: var(--peso-medio);
+  white-space: nowrap;
+  border-radius: var(--radio-md);
+  cursor: pointer;
+}
+
+.botonAccion:focus-visible,
+.botonDetalle:focus-visible {
+  outline: 2px solid var(--color-foco);
+  outline-offset: 2px;
+}
+
+.botonValidar {
+  color: var(--color-exito-texto);
+  background: var(--color-exito-fondo);
+  border: 1px solid var(--color-exito-borde);
+}
+
+.botonRechazar {
+  color: var(--color-peligro-texto);
+  background: var(--color-peligro-fondo);
+  border: 1px solid var(--color-peligro-borde);
+}
+
+.botonDetalle {
+  color: var(--color-accion);
+  background: var(--color-superficie);
+  border: 1px solid var(--color-accion);
+}
+
+.botonValidar:hover:not(:disabled) {
+  border-color: var(--color-exito-texto);
+}
+
+.botonRechazar:hover:not(:disabled) {
+  border-color: var(--color-peligro);
+}
+
+.botonDetalle:hover {
+  background: var(--color-accion-suave);
+}
+
+.botonAccion:disabled {
+  color: var(--color-texto-suave);
+  background: var(--color-superficie-suave);
+  border-color: var(--color-borde);
+  cursor: not-allowed;
+}
+
+.evidencia {
+  font-weight: var(--peso-seminegrita);
+  color: var(--color-accion);
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.evidencia:hover {
+  text-decoration: underline;
+}
+
+.paginacion {
+  display: flex;
+  justify-content: flex-end;
+}
+
+/* Detalle de un pago: datos a la izquierda y vista previa del comprobante a la derecha. */
+.detalleLayout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(18rem, 32rem);
+  gap: var(--espacio-5);
+  align-items: start;
+}
+
+.detalleInfo {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espacio-3);
+  min-width: 0;
+}
+
+.detalle {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espacio-2);
+  margin: 0;
+  font-size: var(--texto-md);
+}
+
+/* Cada dato en una fila: rótulo a la izquierda y valor a la derecha, separadas por una línea fina. */
+.detalleFila {
+  display: grid;
+  grid-template-columns: minmax(8rem, 12rem) 1fr;
+  gap: var(--espacio-4);
+  padding-bottom: var(--espacio-2);
+  border-bottom: 1px solid var(--color-borde);
+}
+
+.detalleFila:last-child {
+  border-bottom: 0;
+  padding-bottom: 0;
+}
+
+.detalleResumen {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--espacio-3);
+}
+
+.detalleCifra {
+  font-size: var(--texto-xl);
+  font-weight: var(--peso-negrita);
+  font-variant-numeric: tabular-nums;
+  color: var(--color-texto);
+}
+
+.detalleGrupo {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espacio-2);
+  padding-top: var(--espacio-3);
+  border-top: 1px solid var(--color-borde);
+}
+
+.detalleSubtitulo {
+  margin: 0;
+  font-size: var(--texto-xs);
+  font-weight: var(--peso-seminegrita);
+  letter-spacing: var(--espaciado-letra-ancho);
+  text-transform: uppercase;
+  color: var(--color-texto-suave);
+}
+
+.detalleAtenuado {
+  color: var(--color-texto-suave);
+}
+
+/* "Rechazar" en el pie del detalle: del mismo tamaño que los demás botones del pie, en rojo. */
+.botonPieRechazar {
+  min-height: var(--tactil-min);
+  padding: 0 var(--espacio-4);
+  font: inherit;
+  font-size: var(--texto-md);
+  font-weight: var(--peso-seminegrita);
+  color: var(--color-peligro-texto);
+  background: var(--color-peligro-fondo);
+  border: 1px solid var(--color-peligro-borde);
+  border-radius: var(--radio-md);
+  cursor: pointer;
+}
+
+.botonPieRechazar:hover:not(:disabled) {
+  border-color: var(--color-peligro);
+}
+
+.botonPieRechazar:focus-visible {
+  outline: 2px solid var(--color-foco);
+  outline-offset: 2px;
+}
+
+.botonPieRechazar:disabled {
+  opacity: var(--opacidad-deshabilitado);
+  cursor: not-allowed;
+}
+
+.detalle dt {
+  font-weight: var(--peso-seminegrita);
+  color: var(--color-texto-suave);
+}
+
+.detalle dd {
+  margin: 0;
+  color: var(--color-texto);
+  overflow-wrap: anywhere;
+}
+
+.preview {
+  display: flex;
+  flex-direction: column;
+  min-height: 26rem;
+  overflow: hidden;
+  background: var(--color-superficie-suave);
+  border: 1px solid var(--color-borde);
+  border-radius: var(--radio-md);
+}
+
+.previewCabecera {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--espacio-2);
+  padding: var(--espacio-3);
+  font-size: var(--texto-md);
+  font-weight: var(--peso-seminegrita);
+  color: var(--color-texto-secundario);
+  background: var(--color-superficie);
+  border-bottom: 1px solid var(--color-borde);
+}
+
+.pdf {
+  flex: 1 1 auto;
+  width: 100%;
+  min-height: 26rem;
+  border: 0;
+  background: var(--color-superficie);
+}
+
+.previewVacio {
+  margin: 0;
+  padding: var(--espacio-6);
+  font-size: var(--texto-md);
+  color: var(--color-texto-suave);
+  text-align: center;
+}
+
+@media (max-width: 767px) {
+  .detalleLayout,
+  .detalle {
+    grid-template-columns: 1fr;
+  }
+
+  .preview,
+  .pdf {
+    min-height: 20rem;
+  }
+}
+
+/* Lado derecho de la cabecera de un compromiso: su estado y el botón para plegar o desplegar sus pagos. */
+.compromisoLado {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: var(--espacio-2);
+}
+
+/* Cabecera de un compromiso con pagos: toda ella abre o cierra la tabla. */
+.compromisoDesplegable {
+  cursor: pointer;
+  transition: background var(--transicion);
+}
+
+.compromisoDesplegable:hover {
+  background: var(--color-accion-suave);
+}
+
+/* Contador de pagos en el extremo superior derecho, con la flecha que indica si está abierto. */
+.contadorPagos {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--espacio-1);
+  min-height: 32px;
+  padding: 0 var(--espacio-2) 0 var(--espacio-3);
+  font: inherit;
+  font-size: var(--texto-md);
+  font-weight: var(--peso-seminegrita);
+  white-space: nowrap;
+  color: var(--color-accion);
+  background: var(--color-superficie);
+  border: 1px solid var(--color-borde);
+  border-radius: var(--radio-pildora);
+  cursor: pointer;
+}
+
+.contadorPagos:focus-visible {
+  outline: 2px solid var(--color-foco);
+  outline-offset: 2px;
+}
+
+.sinPagosLado {
+  font-size: var(--texto-md);
+  color: var(--color-texto-suave);
+}
+
+/* Pago que espera validación: la fila se resalta para encontrarla de un vistazo. */
+.filaPorValidar td {
+  background: var(--tono-ambar-fondo);
+}
+
+/* Detalle de un pago del apoderado: qué significa el estado y la observación o el motivo del rechazo. */
+.detalleExplicacion {
+  margin: 0;
+  font-size: var(--texto-md);
+  color: var(--color-texto-secundario);
+}
+
+.detalleNota {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espacio-1);
+  padding: var(--espacio-3) var(--espacio-4);
+  background: var(--color-superficie-suave);
+  border: 1px solid var(--color-borde);
+  border-radius: var(--radio-md);
+}
+
+.detalleNota p {
+  margin: 0;
+  font-size: var(--texto-md);
+  color: var(--color-texto);
+  overflow-wrap: anywhere;
+}
+
+.detalleNotaRechazo {
+  background: var(--color-peligro-fondo);
+  border-color: var(--color-peligro-borde);
+}
+
+.detalleNotaRechazo .detalleSubtitulo {
+  color: var(--color-peligro-texto);
+}
+
+/* Cabecera de un compromiso (administrador): referencia y emisión a la izquierda, el total en grande al centro y los
+   estados a la derecha. */
+.compromisoMonto {
+  display: flex;
+  flex-direction: column;
+  margin-left: auto;
+  text-align: right;
+}
+
+.compromisoMontoRotulo {
+  font-size: var(--texto-xs);
+  font-weight: var(--peso-seminegrita);
+  letter-spacing: var(--espaciado-letra-ancho);
+  text-transform: uppercase;
+  color: var(--color-texto-suave);
+}
+
+.compromisoMontoCifra {
+  font-size: var(--texto-xl);
+  font-weight: var(--peso-negrita);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  color: var(--color-texto);
+}
+
+.compromisoMora {
+  font-size: var(--texto-xs);
+  color: var(--tono-ambar-texto);
+}
+
+@media (max-width: 767px) {
+  .compromisoMonto {
+    margin-left: 0;
+    text-align: left;
+  }
+}

@@ -1,0 +1,380 @@
+.contenedor {
+  width: 100%;
+}
+
+.vistaTabla {
+  overflow-x: auto;
+}
+
+.tabla {
+  width: 100%;
+  min-width: 68rem;
+  table-layout: fixed;
+  border-collapse: collapse;
+  font-size: var(--texto-md);
+}
+
+.tabla thead th {
+  padding: var(--espacio-2) var(--espacio-4);
+  background: var(--color-superficie-suave);
+  color: var(--color-texto-secundario);
+  font-size: var(--texto-xs);
+  font-weight: var(--peso-seminegrita);
+  text-align: left;
+  text-transform: uppercase;
+  letter-spacing: var(--espaciado-letra-ancho);
+  border-bottom: 1px solid var(--color-borde);
+  white-space: nowrap;
+}
+
+.tabla tbody td {
+  /* Alto fijo para todas las filas (con o sin código de estudiante). */
+  height: 42px;
+  padding: var(--espacio-1) var(--espacio-4);
+  vertical-align: middle;
+  border-bottom: 1px solid var(--color-borde);
+  color: var(--color-texto);
+}
+
+.fila:last-child td {
+  border-bottom: 0;
+}
+
+.fila:hover td {
+  background: var(--color-superficie-suave);
+}
+
+/* Columnas equilibradas: el estudiante conserva la mayor parte, pero sin absorber todo el espacio libre. Las acciones
+   van en un menú ⋯, así que su columna es estrecha y los encabezados caben enteros en una línea. */
+.tabla th.columnaEstudiante,
+.tabla td:nth-child(1) {
+  width: 22%;
+}
+
+.tabla th.columnaAnio,
+.tabla td:nth-child(2) {
+  width: 6%;
+}
+
+.tabla th.columnaFecha,
+.tabla td:nth-child(3) {
+  width: 16%;
+}
+
+.tabla th.columnaGrado,
+.tabla td:nth-child(4) {
+  width: 22%;
+}
+
+.tabla th.columnaSeccion,
+.tabla td:nth-child(5) {
+  width: 9%;
+}
+
+.tabla th.columnaEstado,
+.tabla td:nth-child(6) {
+  width: 14%;
+}
+
+.tabla th.columnaAccion,
+.tabla td:nth-child(7) {
+  width: 10%;
+}
+
+/* La celda de acciones puede envolver: los botones son compactos y no deben salir de la tabla. */
+.tabla tbody td.columnaAccion {
+  white-space: normal;
+}
+
+.accionesFila {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--espacio-1);
+}
+
+.botonAccion {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--espacio-1);
+  min-height: 32px;
+  padding: 0 var(--espacio-2);
+  font: inherit;
+  font-size: var(--texto-xs);
+  font-weight: var(--peso-medio);
+  white-space: nowrap;
+  color: var(--color-texto-secundario);
+  background: var(--color-superficie);
+  border: 1px solid var(--color-borde-fuerte);
+  border-radius: var(--radio-sm);
+  cursor: pointer;
+}
+
+.botonAccion:hover:not(:disabled) {
+  background: var(--color-superficie-suave);
+}
+
+.botonPeligro {
+  color: var(--color-peligro-texto);
+  border-color: var(--color-peligro-borde);
+}
+
+.botonPeligro:hover:not(:disabled) {
+  background: var(--color-peligro-fondo);
+}
+
+.botonAccion:disabled {
+  opacity: var(--opacidad-deshabilitado);
+  cursor: not-allowed;
+}
+
+.botonAccion:focus-visible {
+  outline: 2px solid var(--color-foco);
+  outline-offset: 2px;
+}
+
+/* Motivo visible cuando una acción está deshabilitada por reglas de negocio. */
+.motivoAccion {
+  flex-basis: 100%;
+  font-size: var(--texto-xs);
+  line-height: var(--interlineado-xs);
+  color: var(--color-texto-suave);
+}
+
+/* Todas las columnas van en una línea, para que las filas tengan la misma altura. */
+.tabla td:nth-child(2),
+.tabla td:nth-child(4),
+.tabla td:nth-child(3),
+.tabla td:nth-child(5),
+.tabla td:nth-child(6),
+.tabla td:nth-child(7) {
+  white-space: nowrap;
+}
+
+/* Un poco menos de aire entre grado y sección. */
+.tabla th.columnaSeccion,
+.tabla td:nth-child(5) {
+  padding-left: var(--espacio-2);
+}
+
+/* La sección se centra en su columna para separarla visualmente del grado. */
+.tabla thead th.columnaSeccion,
+.tabla td:nth-child(5) {
+  text-align: center;
+}
+
+/* El menú ⋯ (o el guion, si la fila no tiene acciones) se centra bajo su encabezado. */
+.tabla thead th.columnaAccion,
+.tabla td.columnaAccion {
+  text-align: center;
+}
+
+.anio {
+  display: block;
+  font-variant-numeric: tabular-nums;
+}
+
+.celdaFecha {
+  font-variant-numeric: tabular-nums;
+}
+
+.celdaEstudiante {
+  display: flex;
+  align-items: center;
+  gap: var(--espacio-3);
+}
+
+.celdaEstudiante > div {
+  min-width: 0;
+}
+
+/* Una sola línea (con puntos suspensivos): así todas las filas miden lo mismo. El nombre completo va en `title`. */
+.nombre {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  line-height: 1.2;
+  font-weight: var(--peso-medio);
+  color: var(--color-texto);
+}
+
+.codigo {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: var(--texto-xs);
+  line-height: 1.2;
+  color: var(--color-texto-suave);
+}
+
+/* Botón ⋯ que abre el menú de acciones de la fila (mismo estilo que el de Pagos). */
+.botonMas {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  min-width: 32px;
+  min-height: 32px;
+  padding: 0;
+  color: var(--color-texto-suave);
+  background: transparent;
+  border: 1px solid var(--color-borde);
+  border-radius: var(--radio-md);
+  cursor: pointer;
+}
+
+.botonMas:hover:not(:disabled) {
+  color: var(--color-texto);
+  background: var(--color-superficie-suave);
+}
+
+.botonMas:focus-visible {
+  outline: 2px solid var(--color-foco);
+  outline-offset: 2px;
+}
+
+.botonMas:disabled {
+  opacity: var(--opacidad-deshabilitado);
+  cursor: wait;
+}
+
+.botonEmitir {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--espacio-2);
+  min-height: 32px;
+  padding: 0 var(--espacio-3);
+  font: inherit;
+  font-size: var(--texto-md);
+  font-weight: var(--peso-medio);
+  white-space: nowrap;
+  color: var(--color-accion);
+  background: var(--color-superficie);
+  border: 1px solid var(--color-accion);
+  border-radius: var(--radio-md);
+  cursor: pointer;
+}
+
+.botonEmitir:hover:not(:disabled) {
+  background: var(--color-accion-suave);
+}
+
+.botonEmitir:active:not(:disabled) {
+  background: var(--color-accion-suave-activo);
+}
+
+.botonEmitir:focus-visible {
+  outline: 2px solid var(--color-foco);
+  outline-offset: 2px;
+}
+
+.botonEmitir:disabled {
+  color: var(--color-texto-suave);
+  background: var(--color-superficie-suave);
+  border-color: var(--color-borde);
+  cursor: wait;
+}
+
+.sinAccion {
+  color: var(--color-texto-suave);
+}
+
+/* Tarjetas móviles: se muestran por debajo de 768 px en lugar de la tabla. */
+.listaTarjetas {
+  display: none;
+  flex-direction: column;
+  gap: var(--espacio-3);
+  margin: 0;
+  padding: var(--espacio-4);
+  list-style: none;
+}
+
+.tarjeta {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espacio-2);
+  padding: var(--espacio-4);
+  background: var(--color-superficie);
+  border: 1px solid var(--color-borde);
+  border-radius: var(--radio-lg);
+}
+
+.filaSuperior {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--espacio-3);
+}
+
+.campo {
+  margin: 0;
+  font-size: var(--texto-md);
+  color: var(--color-texto);
+}
+
+.rotuloCampo {
+  font-size: var(--texto-xs);
+  color: var(--color-texto-suave);
+}
+
+/* Pantalla alta: filas de 48 px (estándar GUI). */
+@media (min-width: 768px) and (min-height: 860px) {
+  .tabla tbody td {
+    height: 48px;
+  }
+
+  .tabla thead th {
+    padding: var(--espacio-3) var(--espacio-4);
+  }
+
+  .botonEmitir {
+    min-height: 36px;
+  }
+
+  .botonMas {
+    width: 36px;
+    height: 36px;
+    min-width: 36px;
+    min-height: 36px;
+  }
+}
+
+/* Escritorio: la tabla es la única zona con desplazamiento vertical (encabezado fijo); la página no. */
+@media (min-width: 768px) {
+  .contenedor {
+    display: flex;
+    flex-direction: column;
+    flex: 1 1 auto;
+    min-height: 0;
+  }
+
+  .vistaTabla {
+    flex: 1 1 auto;
+    min-height: 0;
+    overflow: auto;
+  }
+
+  .tabla thead th {
+    position: sticky;
+    top: 0;
+    z-index: 1;
+  }
+}
+
+@media (max-width: 767px) {
+  .vistaTabla {
+    display: none;
+  }
+
+  .listaTarjetas {
+    display: flex;
+  }
+
+  .tarjeta .botonEmitir {
+    justify-content: center;
+    min-height: var(--tactil-min);
+  }
+}

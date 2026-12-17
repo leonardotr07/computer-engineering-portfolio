@@ -1,0 +1,262 @@
+.contenedor {
+  width: 100%;
+}
+
+.vistaTabla {
+  overflow-x: auto;
+}
+
+/* Escritorio: la tabla es la única zona con desplazamiento vertical (encabezado fijo); la página no. */
+@media (min-width: 768px) {
+  .contenedor {
+    display: flex;
+    flex: 1 1 auto;
+    flex-direction: column;
+    min-height: 0;
+  }
+
+  .vistaTabla {
+    flex: 1 1 auto;
+    min-height: 0;
+    overflow: auto;
+  }
+
+  .tabla thead th {
+    position: sticky;
+    top: 0;
+    z-index: 1;
+  }
+}
+
+.tabla {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.tabla thead th {
+  padding: var(--espacio-3);
+  background: var(--color-superficie-suave);
+  color: var(--color-texto-secundario);
+  font-size: var(--texto-xs);
+  font-weight: var(--peso-seminegrita);
+  text-align: left;
+  text-transform: uppercase;
+  letter-spacing: var(--espaciado-letra-ancho);
+  border-bottom: 1px solid var(--color-borde);
+  white-space: nowrap;
+}
+
+.fila {
+  cursor: pointer;
+}
+
+.fila td {
+  /* Alto fijo para todas las filas, igual que Usuarios, Matrículas y Pagos (42 px; 48 px en pantallas altas). */
+  height: 42px;
+  padding: var(--espacio-1) var(--espacio-3);
+  vertical-align: middle;
+  border-bottom: 1px solid var(--color-borde);
+  white-space: nowrap;
+}
+
+.fila:last-child td {
+  border-bottom: 0;
+}
+
+.fila:hover td {
+  background: var(--color-superficie-suave);
+}
+
+/* Fecha y hora en una sola línea: `11/11 · 20:37`. */
+.tiempo {
+  display: inline-flex;
+  align-items: baseline;
+  gap: var(--espacio-2);
+}
+
+.fecha {
+  font-size: var(--texto-md);
+  font-weight: var(--peso-medio);
+  color: var(--color-texto);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.hora {
+  font-size: var(--texto-md);
+  color: var(--color-texto-suave);
+  font-variant-numeric: tabular-nums;
+}
+
+/* El mensaje toma el ancho que sobra y se corta en una línea con puntos suspensivos. */
+.tabla thead th.columnaMensaje,
+.celdaMensaje {
+  width: 100%;
+}
+
+.celdaMensaje {
+  max-width: 0;
+  min-width: 8rem;
+}
+
+.mensaje {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: var(--texto-md);
+  color: var(--color-texto);
+}
+
+.celdaUsuario {
+  font-size: var(--texto-md);
+  color: var(--color-texto-suave);
+}
+
+.tabla thead th.columnaDetalle,
+.celdaDetalle {
+  width: 1%;
+  text-align: center;
+}
+
+.botonDetalle,
+.botonDetalleTarjeta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--color-accion);
+  background: none;
+  border: 0;
+  border-radius: var(--radio-md);
+  cursor: pointer;
+}
+
+.botonDetalle {
+  width: 32px;
+  min-height: 32px;
+  height: 32px;
+  padding: 0;
+}
+
+.botonDetalleTarjeta {
+  align-self: flex-start;
+  gap: var(--espacio-2);
+  min-height: var(--tactil-min);
+  padding: 0 var(--espacio-3);
+  font: inherit;
+  font-size: var(--texto-md);
+}
+
+.botonDetalle:hover,
+.botonDetalleTarjeta:hover {
+  background: var(--color-accion-suave);
+}
+
+.botonDetalle:active,
+.botonDetalleTarjeta:active {
+  background: var(--color-accion-suave-activo);
+}
+
+.botonDetalle:focus-visible,
+.botonDetalleTarjeta:focus-visible {
+  outline: 2px solid var(--color-foco);
+  outline-offset: 2px;
+}
+
+.listaTarjetas {
+  display: none;
+  flex-direction: column;
+  gap: var(--espacio-3);
+  margin: 0;
+  padding: var(--espacio-4);
+  list-style: none;
+}
+
+.tarjeta {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espacio-2);
+  padding: var(--espacio-4);
+  background: var(--color-superficie);
+  border: 1px solid var(--color-borde);
+  border-left: var(--borde-acento) solid var(--color-peligro-acento);
+  border-radius: var(--radio-lg);
+}
+
+.filaSuperior {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--espacio-3);
+}
+
+.fechaHoraTarjeta {
+  font-size: var(--texto-md);
+  font-weight: var(--peso-medio);
+  color: var(--color-texto);
+  font-variant-numeric: tabular-nums;
+}
+
+/* En la tarjeta el mensaje ocupa hasta dos líneas. */
+.mensajeTarjeta {
+  display: -webkit-box;
+  margin: 0;
+  overflow: hidden;
+  font-size: var(--texto-md);
+  color: var(--color-texto);
+  overflow-wrap: anywhere;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+}
+
+.campo {
+  margin: 0;
+  font-size: var(--texto-md);
+  color: var(--color-texto);
+}
+
+.rotuloCampo {
+  font-size: var(--texto-xs);
+  color: var(--color-texto-suave);
+}
+
+/* Pantalla alta: hay espacio de sobra, así que las filas recuperan la altura holgada del estándar GUI (48 px). */
+@media (min-width: 768px) and (min-height: 860px) {
+  .fila td {
+    height: 48px;
+  }
+
+  .tabla thead th {
+    padding: var(--espacio-3) var(--espacio-4);
+  }
+
+  .botonDetalle {
+    width: 36px;
+    min-height: 36px;
+    height: 36px;
+  }
+}
+
+@media (max-width: 767px) {
+  .vistaTabla {
+    display: none;
+  }
+
+  .listaTarjetas {
+    display: flex;
+  }
+}
+
+/* Anchos intermedios (panel lateral visible y poco espacio): celdas más ajustadas para que entren las seis columnas. */
+@media (min-width: 768px) and (max-width: 1100px) {
+  .tabla thead th,
+  .fila td {
+    padding-inline: var(--espacio-2);
+  }
+
+  .celdaMensaje {
+    min-width: 6rem;
+  }
+}
