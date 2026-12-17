@@ -1,0 +1,387 @@
+.contenedor {
+  width: 100%;
+}
+
+.vistaTabla {
+  overflow-x: auto;
+}
+
+.tabla {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.tabla thead th {
+  padding: var(--espacio-2) var(--espacio-4);
+  background: var(--color-superficie-suave);
+  color: var(--color-texto-secundario);
+  font-size: var(--texto-xs);
+  font-weight: var(--peso-seminegrita);
+  text-align: left;
+  text-transform: uppercase;
+  letter-spacing: var(--espaciado-letra-ancho);
+  border-bottom: 1px solid var(--color-borde);
+  white-space: nowrap;
+}
+
+.tabla tbody td {
+  /* Alto fijo para todas las filas (con o sin código de estudiante): un contenido de dos líneas no las desiguala. */
+  height: 42px;
+  padding: var(--espacio-1) var(--espacio-4);
+  vertical-align: middle;
+  border-bottom: 1px solid var(--color-borde);
+  font-size: var(--texto-md);
+  color: var(--color-texto);
+}
+
+.fila:last-child td {
+  border-bottom: 0;
+}
+
+.fila:hover td {
+  background: var(--color-superficie-suave);
+}
+
+/*
+ * Anchos en porcentaje con `table-layout: fixed`: cada columna mide aproximadamente su contenido más
+ * una holgura parecida, así el espacio sobrante queda repartido en todas y no se concentra en dos
+ * columnas. Por debajo de `min-width` la tabla se desplaza dentro de `.vistaTabla` (en < 768 px
+ * se usan tarjetas). Si el nombre no cabe, se parte en dos líneas.
+ */
+.tabla {
+  table-layout: fixed;
+  min-width: 56rem;
+}
+
+/* Las columnas con contenido corto (DNI, rol, estado, acciones) miden lo justo; el correo no lleva ancho y se queda
+   con todo el espacio que sobra, así se ve completo. */
+.tabla th:nth-child(1) { width: 22%; }
+.tabla th:nth-child(2) { width: 6.5rem; }
+.tabla th:nth-child(4) { width: 8.5rem; }
+.tabla th:nth-child(5) { width: 7.75rem; }
+.tabla th:nth-child(6) { width: 7.5rem; }
+
+.tabla td:nth-child(2),
+.tabla td:nth-child(4),
+.tabla td:nth-child(5),
+.tabla td:nth-child(6) {
+  white-space: nowrap;
+}
+
+/* Encabezado ordenable: el botón hereda la tipografía del <th> y marca con una flecha la columna activa. */
+.botonOrden {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--espacio-1);
+  min-height: 0;
+  margin: calc(var(--espacio-1) * -1) calc(var(--espacio-2) * -1);
+  padding: var(--espacio-1) var(--espacio-2);
+  font: inherit;
+  font-weight: inherit;
+  letter-spacing: inherit;
+  text-transform: inherit;
+  color: inherit;
+  background: transparent;
+  border: 0;
+  border-radius: var(--radio-sm);
+  cursor: pointer;
+}
+
+.botonOrden:hover {
+  color: var(--color-accion);
+  background: var(--color-accion-suave);
+}
+
+.botonOrden:focus-visible {
+  outline: 2px solid var(--color-foco);
+  outline-offset: 2px;
+}
+
+.flechaOrden {
+  display: inline-flex;
+  opacity: 0;
+  transition: opacity var(--transicion);
+}
+
+.botonOrden:hover .flechaOrden,
+.botonOrden:focus-visible .flechaOrden,
+.flechaActiva {
+  opacity: 1;
+}
+
+.flechaActiva {
+  color: var(--color-accion);
+}
+
+.celdaNombre {
+  display: flex;
+  align-items: center;
+  gap: var(--espacio-3);
+}
+
+/* Cuenta desactivada: el texto pierde énfasis sin dejar de leerse (la insignia "Desactivado" lo dice). */
+.filaInactiva .nombre,
+.filaInactiva .dni,
+.filaInactiva .correo {
+  color: var(--color-texto-suave);
+}
+
+.nombre {
+  display: block;
+  line-height: 1.2;
+  font-weight: var(--peso-medio);
+  color: var(--color-texto);
+}
+
+.codigo {
+  display: block;
+  font-size: var(--texto-xs);
+  line-height: 1.2;
+  color: var(--color-texto-suave);
+}
+
+.dni {
+  font-variant-numeric: tabular-nums;
+  color: var(--color-texto-secundario);
+}
+
+.correo {
+  display: block;
+  max-width: 100%;
+  /* El correo se muestra completo: si no cabe en una línea, se parte en vez de cortarse con "…". */
+  overflow-wrap: anywhere;
+  color: var(--color-texto-secundario);
+}
+
+.acciones {
+  display: flex;
+  gap: var(--espacio-2);
+}
+
+/*
+ * Botones de ícono de la tabla (Editar y Activar/Desactivar): cuadrado de 32 px con el área táctil
+ * ampliada a 44 px. El color del ícono anticipa lo que hace (azul edita, rojo desactiva, verde activa);
+ * el nombre accesible y el tooltip dicen la acción con texto.
+ */
+.botonIcono {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  min-height: 32px;
+  height: 32px;
+  padding: 0;
+  background: var(--color-superficie);
+  border: 1px solid var(--color-borde-fuerte);
+  border-radius: var(--radio-md);
+  cursor: pointer;
+  transition: background var(--transicion), border-color var(--transicion);
+}
+
+.botonIcono::before {
+  content: '';
+  position: absolute;
+  inset: -4px;
+}
+
+.botonIcono:focus-visible {
+  outline: 2px solid var(--color-foco);
+  outline-offset: 2px;
+}
+
+.iconoEditar {
+  color: var(--color-accion);
+}
+
+.iconoEditar:hover {
+  background: var(--color-accion-suave);
+  border-color: var(--color-accion);
+}
+
+.iconoEditar:active {
+  background: var(--color-accion-suave-activo);
+}
+
+.iconoDesactivar {
+  color: var(--color-peligro-texto);
+}
+
+.iconoDesactivar:hover {
+  background: var(--color-peligro-fondo);
+  border-color: var(--color-peligro);
+}
+
+.iconoActivar {
+  color: var(--color-exito-texto);
+}
+
+.iconoActivar:hover {
+  background: var(--color-exito-fondo);
+  border-color: var(--color-exito-texto);
+}
+
+.boton {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--espacio-2);
+  min-height: 36px;
+  padding: 0 var(--espacio-3);
+  font: inherit;
+  font-size: var(--texto-md);
+  font-weight: var(--peso-medio);
+  white-space: nowrap;
+  background: var(--color-superficie);
+  border: 1px solid var(--color-borde-fuerte);
+  border-radius: var(--radio-md);
+  cursor: pointer;
+}
+
+.boton:focus-visible {
+  outline: 2px solid var(--color-foco);
+  outline-offset: 2px;
+}
+
+.botonEditar {
+  color: var(--color-accion);
+  border-color: var(--color-accion);
+}
+
+.botonEditar:hover {
+  background: var(--color-accion-suave);
+}
+
+.botonEditar:active {
+  background: var(--color-accion-suave-activo);
+}
+
+.botonDesactivar {
+  color: var(--color-peligro-texto);
+  background: var(--color-peligro-fondo);
+  border-color: var(--color-peligro-borde);
+}
+
+.botonDesactivar:hover {
+  border-color: var(--color-peligro);
+}
+
+.botonActivar {
+  color: var(--color-exito-texto);
+  background: var(--color-exito-fondo);
+  border-color: var(--color-exito-borde);
+}
+
+.botonActivar:hover {
+  border-color: var(--color-exito-texto);
+}
+
+.protegida {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--espacio-1);
+  font-size: var(--texto-md);
+  color: var(--color-texto-suave);
+  white-space: normal;
+}
+
+.listaTarjetas {
+  display: none;
+  flex-direction: column;
+  gap: var(--espacio-3);
+  margin: 0;
+  padding: var(--espacio-4);
+  list-style: none;
+}
+
+.tarjeta {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espacio-2);
+  padding: var(--espacio-4);
+  background: var(--color-superficie);
+  border: 1px solid var(--color-borde);
+  border-radius: var(--radio-lg);
+}
+
+.filaSuperior {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--espacio-3);
+}
+
+.insigniasTarjeta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--espacio-2);
+}
+
+.campo {
+  margin: 0;
+  font-size: var(--texto-md);
+  color: var(--color-texto);
+}
+
+.rotuloCampo {
+  font-size: var(--texto-xs);
+  color: var(--color-texto-suave);
+}
+
+.correoTarjeta {
+  overflow-wrap: anywhere;
+}
+
+/* Pantalla alta: hay espacio de sobra, así que las filas recuperan la altura holgada del estándar GUI (48 px). */
+@media (min-width: 768px) and (min-height: 860px) {
+  /* El relleno vertical sigue en 4 px: con botones de 36 px y dos líneas de texto, 8 px haría que las filas
+     superaran los 48 px. */
+  .tabla tbody td {
+    height: 48px;
+  }
+
+  .tabla thead th {
+    padding: var(--espacio-3) var(--espacio-4);
+  }
+
+  .botonIcono {
+    width: 36px;
+    min-height: 36px;
+    height: 36px;
+  }
+}
+
+/* Escritorio: la tabla es la única zona con desplazamiento vertical (encabezado fijo); la página no. */
+@media (min-width: 768px) {
+  .contenedor {
+    display: flex;
+    flex-direction: column;
+    flex: 1 1 auto;
+    min-height: 0;
+  }
+
+  .vistaTabla {
+    flex: 1 1 auto;
+    min-height: 0;
+    overflow: auto;
+  }
+
+  .tabla thead th {
+    position: sticky;
+    top: 0;
+    z-index: 1;
+  }
+}
+
+@media (max-width: 767px) {
+  .vistaTabla {
+    display: none;
+  }
+
+  .listaTarjetas {
+    display: flex;
+  }
+
+  .tarjeta .boton {
+    min-height: var(--tactil-min);
+  }
+}

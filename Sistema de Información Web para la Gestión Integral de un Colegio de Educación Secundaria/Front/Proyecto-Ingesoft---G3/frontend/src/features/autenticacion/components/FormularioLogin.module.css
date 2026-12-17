@@ -1,0 +1,225 @@
+.formulario {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espacio-4);
+}
+
+.campo {
+  display: flex;
+  flex-direction: column;
+}
+
+.etiquetaCampo {
+  margin: 0 0 var(--espacio-2);
+  font-size: var(--texto-md);
+  font-weight: var(--peso-medio);
+  color: var(--color-texto);
+}
+
+.contenedorCorreo {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.iconoCorreo {
+  position: absolute;
+  left: var(--espacio-4);
+  color: var(--color-texto-suave);
+  pointer-events: none;
+}
+
+.campoCorreo {
+  width: 100%;
+  min-height: var(--tactil-min);
+  padding-block: var(--espacio-2);
+  padding-inline-end: var(--espacio-4);
+  padding-inline-start: calc(var(--espacio-4) + var(--espacio-6));
+  font-size: var(--texto-base);
+  color: var(--color-texto);
+  background: var(--color-superficie);
+  border: 1px solid var(--color-borde);
+  border-radius: var(--radio-md);
+}
+
+.campoCorreo:hover {
+  border-color: var(--color-borde-fuerte);
+}
+
+.campoCorreo:focus,
+.campoCorreo:focus-visible {
+  outline: 2px solid var(--color-foco);
+  outline-offset: 2px;
+  border-color: var(--color-foco);
+}
+
+.campoCorreo[aria-invalid='true'] {
+  border-color: var(--color-peligro-texto);
+  background: var(--color-peligro-fondo);
+}
+
+.mensajeError {
+  display: flex;
+  align-items: center;
+  gap: var(--espacio-1);
+  margin: var(--espacio-2) 0 0;
+  font-size: var(--texto-md);
+  color: var(--color-peligro-texto);
+}
+
+.iconoError {
+  flex-shrink: 0;
+}
+
+.filaOpciones {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--espacio-2);
+}
+
+.pistaPrimerIngreso {
+  margin: 0;
+  font-size: var(--texto-sm);
+  color: var(--color-texto-suave);
+  /* Una sola línea; solo en pantallas muy angostas se permite partirla para no desbordar. */
+  white-space: nowrap;
+}
+
+@media (max-width: 359px) {
+  .pistaPrimerIngreso {
+    white-space: normal;
+  }
+}
+
+.opcionRecordar {
+  display: flex;
+  align-items: center;
+  gap: var(--espacio-2);
+  min-height: var(--tactil-min);
+  font-size: var(--texto-md);
+  color: var(--color-texto-secundario);
+  cursor: pointer;
+}
+
+.casilla {
+  width: var(--espacio-5);
+  height: var(--espacio-5);
+  min-height: 0;
+  padding: 0;
+  margin: 0;
+  accent-color: var(--color-marca);
+  border: 1px solid var(--color-borde-fuerte);
+  cursor: pointer;
+}
+
+.casilla:focus-visible {
+  outline: 2px solid var(--color-foco);
+  outline-offset: 2px;
+}
+
+.enlace {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--tactil-min);
+  color: var(--color-accion);
+  font-size: var(--texto-md);
+  font-weight: var(--peso-seminegrita);
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.enlace:hover {
+  text-decoration: underline;
+}
+
+.enlace:focus-visible {
+  outline: 2px solid var(--color-foco);
+  outline-offset: 2px;
+}
+
+.avisoExito {
+  display: flex;
+  align-items: center;
+  gap: var(--espacio-2);
+  padding: var(--espacio-3) var(--espacio-4);
+  font-size: var(--texto-md);
+  color: var(--color-exito-texto);
+  background: var(--color-exito-fondo);
+  border: 1px solid var(--color-exito-borde);
+  border-radius: var(--radio-md);
+}
+
+.avisoVacio {
+  display: none;
+}
+
+.alertaGeneral {
+  display: flex;
+  align-items: center;
+  gap: var(--espacio-2);
+  padding: var(--espacio-3) var(--espacio-4);
+  font-size: var(--texto-md);
+  color: var(--color-peligro-texto);
+  background: var(--color-peligro-fondo);
+  border: 1px solid var(--color-peligro-borde);
+  border-radius: var(--radio-md);
+}
+
+.botonEnviar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--espacio-2);
+  width: 100%;
+  min-height: calc(var(--tactil-min) + var(--espacio-1));
+  padding: 0 var(--espacio-4);
+  font-size: var(--texto-base);
+  font-weight: var(--peso-seminegrita);
+  color: var(--color-marca-texto);
+  background: var(--color-marca);
+  border: 0;
+  border-radius: var(--radio-md);
+  box-shadow: var(--sombra-sm);
+  cursor: pointer;
+  transition: background var(--transicion);
+}
+
+.botonEnviar:hover {
+  background: var(--color-primario-hover);
+}
+
+.botonEnviar:active {
+  background: var(--color-primario-activo);
+}
+
+.botonEnviar:focus-visible {
+  outline: 2px solid var(--color-foco);
+  outline-offset: 2px;
+}
+
+.iconoCargando {
+  animation: girar 800ms linear infinite;
+}
+
+@keyframes girar {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .iconoCargando {
+    animation: none;
+  }
+}
+
+@media (max-width: 767px) {
+  .botonEnviar {
+    min-height: calc(var(--tactil-min) + var(--espacio-3));
+  }
+}

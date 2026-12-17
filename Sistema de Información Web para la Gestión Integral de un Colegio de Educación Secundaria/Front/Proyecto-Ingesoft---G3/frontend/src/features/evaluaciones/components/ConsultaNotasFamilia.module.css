@@ -1,0 +1,123 @@
+/* Mismo patrón que Pagos, Usuarios y Matrículas: la página ocupa el alto del área principal y solo la zona de
+   tarjetas se desplaza por dentro; el detalle de un curso se abre en un diálogo. */
+.pagina {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espacio-3);
+}
+
+@media (min-width: 768px) {
+  .pagina {
+    flex: 1 1 auto;
+    min-height: 0;
+  }
+
+  .pagina > * {
+    flex-shrink: 0;
+  }
+
+  .pagina > .zonaCursos,
+  .pagina > .tarjetaResultados {
+    flex: 1 1 auto;
+    min-height: 12rem;
+  }
+}
+
+.cabecera {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--espacio-3);
+}
+
+.textoCabecera {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--espacio-1) var(--espacio-3);
+  min-width: 0;
+}
+
+.titulo {
+  margin: 0;
+  font-size: var(--texto-titulo);
+  font-weight: var(--peso-negrita);
+  color: var(--color-texto);
+}
+
+.descripcion {
+  margin: 0;
+  font-size: var(--texto-sm);
+  color: var(--color-texto-suave);
+}
+
+.filtros {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: var(--espacio-3) var(--espacio-4);
+}
+
+.estudianteActual {
+  margin: 0;
+  color: var(--color-texto-secundario);
+}
+
+/* Contenedor de los estados de carga, vacío y error. */
+.tarjetaResultados {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  overflow-y: auto;
+  background: var(--color-superficie);
+  border: 1px solid var(--color-borde);
+  border-radius: var(--radio-lg);
+  box-shadow: var(--sombra-sm);
+}
+
+/* Las tarjetas de curso son ya tarjetas: no se envuelven en otra. */
+.zonaCursos {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espacio-4);
+  min-height: 0;
+  overflow-y: auto;
+  padding: var(--espacio-2) var(--espacio-1) var(--espacio-4);
+}
+
+.encabezadoLista h2 {
+  margin: 0;
+  font-size: var(--texto-lg);
+  font-weight: var(--peso-negrita);
+}
+
+.encabezadoLista p {
+  margin: var(--espacio-1) 0 0;
+  font-size: var(--texto-md);
+  color: var(--color-texto-suave);
+}
+
+.rejilla {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(20rem, 100%), 1fr));
+  gap: var(--espacio-4);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* Las tarjetas de una misma fila tienen la misma altura. */
+.rejilla > li {
+  display: flex;
+}
+
+.rejilla > li > * {
+  flex: 1 1 auto;
+}
+
+@media (max-width: 640px) {
+  .filtros > * {
+    flex: 1 1 100%;
+  }
+}

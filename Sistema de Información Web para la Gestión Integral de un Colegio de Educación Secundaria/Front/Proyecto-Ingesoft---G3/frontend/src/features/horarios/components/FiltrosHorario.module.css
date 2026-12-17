@@ -1,0 +1,62 @@
+/* Fila de filtros sin tarjeta, como la barra de búsqueda de Cursos y Usuarios. */
+.filtros {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: var(--espacio-3);
+}
+
+.campoAnio {
+  flex: 0 0 9.5rem;
+  min-width: 0;
+}
+
+.campoGrado,
+.campoSeccion {
+  flex: 0 0 var(--ancho-selector-filtro);
+  min-width: 0;
+}
+
+.boton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--espacio-2);
+  min-height: var(--tactil-min);
+  padding: 0 var(--espacio-4);
+  font-size: var(--texto-md);
+  font-weight: var(--peso-seminegrita);
+  color: var(--color-marca-texto);
+  background: var(--color-primario-intenso);
+  border: 0;
+  border-radius: var(--radio-md);
+  cursor: pointer;
+  transition: background var(--transicion);
+}
+
+.boton:hover:not(:disabled) {
+  background: var(--color-primario-hover);
+}
+
+.boton:focus-visible {
+  outline: 2px solid var(--color-foco);
+  outline-offset: 2px;
+}
+
+.boton:disabled {
+  opacity: var(--opacidad-deshabilitado);
+  cursor: not-allowed;
+}
+
+@media (max-width: 767px) {
+  .campoAnio,
+  .campoGrado,
+  .campoSeccion {
+    flex: 1 1 100%;
+    max-width: none;
+  }
+
+  .boton {
+    flex: 1 1 100%;
+  }
+}

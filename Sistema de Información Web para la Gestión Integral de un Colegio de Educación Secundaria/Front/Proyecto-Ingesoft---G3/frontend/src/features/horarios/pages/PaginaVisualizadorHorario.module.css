@@ -1,0 +1,645 @@
+/* Mismo orden y ritmo que Usuarios, Matrículas, Pagos y Cursos: título con descripción, fila de filtros plana y
+   contenido. Esta pantalla no tiene una acción general, así que la cabecera no lleva botón. */
+.pagina {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espacio-3);
+  min-width: 0;
+}
+
+/* Barra de título (GUI §6): título y descripción en la misma línea. */
+.cabecera {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--espacio-3);
+}
+
+.textoCabecera {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--espacio-1) var(--espacio-3);
+  min-width: 0;
+}
+
+.titulo {
+  margin: 0;
+  font-size: var(--texto-titulo);
+  font-weight: var(--peso-negrita);
+  color: var(--color-texto);
+}
+
+.descripcion {
+  margin: 0;
+  font-size: var(--texto-sm);
+  color: var(--color-texto-suave);
+}
+
+/* Filtros sin tarjeta: una fila (se acomoda en varias si no cabe) y debajo los filtros aplicados. */
+.filtros {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espacio-3);
+  min-width: 0;
+}
+
+/* Fila superior: «Consultar por», con «Actualizar» y «Limpiar filtros» a su lado; «Editar horario» al extremo. */
+.filaModo {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: var(--espacio-3);
+}
+
+.enlaceEdicion {
+  margin-left: auto;
+}
+
+/* Debajo: selectores y fechas, con las etiquetas alineadas arriba. */
+.filaFiltros {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: var(--espacio-3);
+}
+
+/* «Actualizar» queda alineado con la base de los campos de la fila (que llevan su etiqueta arriba). */
+.botonFila {
+  align-self: flex-end;
+}
+
+.contextoEstudiante {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--espacio-2);
+  margin: 0;
+  font-size: var(--texto-sm);
+  color: var(--color-texto-suave);
+}
+
+.contextoEstudiante svg {
+  flex-shrink: 0;
+  margin-top: 2px;
+  color: var(--color-accion);
+}
+
+.campoFiltro {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espacio-1);
+  min-width: 0;
+}
+
+/* En el apoderado el año no necesita tanto ancho y el estudiante sí. */
+.campoAnio {
+  flex: 0 0 7.5rem;
+  width: 7.5rem;
+  min-width: 0;
+}
+
+.campoAnio select {
+  width: 100%;
+}
+
+.campoEstudiante {
+  flex: 1 1 18rem;
+  width: auto;
+  min-width: 14rem;
+  max-width: 24rem;
+}
+
+.campoEstudiante select {
+  width: 100%;
+}
+
+.campoFecha {
+  flex: 0 0 10rem;
+  width: 10rem;
+}
+
+/* Misma etiqueta que `SelectFiltro` para que todos los filtros de la fila se vean igual. */
+.etiquetaFiltro {
+  font-size: var(--texto-md);
+  font-weight: var(--peso-medio);
+  white-space: nowrap;
+  color: var(--color-texto-secundario);
+}
+
+/* Botón secundario: el mismo que en Horarios, Pagos y Cursos. */
+.botonSecundario,
+.enlaceEdicion {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--espacio-2);
+  min-height: var(--tactil-min);
+  padding: 0 var(--espacio-4);
+  font: inherit;
+  font-size: var(--texto-md);
+  font-weight: var(--peso-seminegrita);
+  white-space: nowrap;
+  text-decoration: none;
+  color: var(--color-texto-secundario);
+  background: var(--color-superficie);
+  border: 1px solid var(--color-borde-fuerte);
+  border-radius: var(--radio-md);
+  cursor: pointer;
+  transition: background var(--transicion);
+}
+
+.botonSecundario:hover:not(:disabled),
+.enlaceEdicion:hover {
+  background: var(--color-superficie-suave);
+}
+
+.botonSecundario:focus-visible,
+.enlaceEdicion:focus-visible {
+  outline: 2px solid var(--color-foco);
+  outline-offset: 2px;
+}
+
+.botonSecundario:disabled {
+  color: var(--color-texto-suave);
+  background: var(--color-superficie-suave);
+  border-color: var(--color-borde);
+  cursor: not-allowed;
+}
+
+/* Botón primario (el mismo que en Horarios): «Ver horario» es la acción principal del resumen. */
+.botonPrimario {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--espacio-2);
+  min-height: var(--tactil-min);
+  padding: 0 var(--espacio-4);
+  font: inherit;
+  font-size: var(--texto-md);
+  font-weight: var(--peso-seminegrita);
+  white-space: nowrap;
+  color: #fff;
+  background: var(--color-primario);
+  border: 1px solid var(--color-primario);
+  border-radius: var(--radio-md);
+  cursor: pointer;
+}
+
+.botonPrimario:hover:not(:disabled) {
+  background: var(--color-primario-hover);
+}
+
+.botonPrimario:active:not(:disabled) {
+  background: var(--color-primario-activo);
+}
+
+.botonPrimario:focus-visible {
+  outline: 2px solid var(--color-foco);
+  outline-offset: 2px;
+}
+
+.botonPrimario:disabled {
+  color: var(--color-texto-suave);
+  background: var(--color-superficie-suave);
+  border-color: var(--color-borde);
+  cursor: not-allowed;
+}
+
+/* Resumen de la consulta: quién y qué semana, selector de mes y semana, cifras y estados. */
+.resumen {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espacio-3);
+  min-width: 0;
+  padding: var(--espacio-4);
+  background: var(--color-superficie);
+  border: 1px solid var(--color-borde);
+  border-radius: var(--radio-lg);
+  box-shadow: var(--sombra-sm);
+}
+
+.cabeceraResumen {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--espacio-3);
+}
+
+.textoResumen {
+  min-width: 0;
+}
+
+.tituloSemana {
+  margin: 0;
+  font-size: var(--texto-lg);
+  font-weight: var(--peso-seminegrita);
+  color: var(--color-texto);
+}
+
+.subtituloSemana {
+  margin: var(--espacio-1) 0 0;
+  font-size: var(--texto-sm);
+  color: var(--color-texto-suave);
+}
+
+.selectorSemana {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: var(--espacio-3);
+}
+
+/* Cifras de la semana: cuatro tarjetas con la misma forma que el resumen de Asistencia. */
+.datosResumen {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--espacio-3);
+  margin: 0;
+}
+
+.dato {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espacio-1);
+  padding: var(--espacio-4);
+  background: var(--color-superficie-suave);
+  border: 1px solid var(--color-borde);
+  border-radius: var(--radio-lg);
+}
+
+.dato dt {
+  font-size: var(--texto-xs);
+  font-weight: var(--peso-seminegrita);
+  letter-spacing: var(--espaciado-letra-ancho);
+  text-transform: uppercase;
+  color: var(--color-texto-suave);
+}
+
+.dato dd {
+  margin: 0;
+  font-size: var(--texto-xl);
+  font-weight: var(--peso-negrita);
+  color: var(--color-texto);
+}
+
+@media (max-width: 900px) {
+  .datosResumen {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* Aclaración bajo los selectores de mes y semana. */
+.notaRango {
+  margin: calc(var(--espacio-1) * -1) 0 0;
+  font-size: var(--texto-xs);
+  color: var(--color-texto-suave);
+}
+
+/* «Ir a hoy» va pegado a las semanas: es parte del mismo control. */
+.botonHoy {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 auto;
+  min-height: calc(var(--tactil-min) - var(--espacio-2));
+  margin-left: var(--espacio-2);
+  padding: 0 var(--espacio-3);
+  font: inherit;
+  font-size: var(--texto-md);
+  font-weight: var(--peso-seminegrita);
+  white-space: nowrap;
+  color: var(--color-texto-secundario);
+  background: var(--color-superficie);
+  border: 1px solid var(--color-borde-fuerte);
+  border-radius: var(--radio-md);
+  cursor: pointer;
+  transition: background var(--transicion);
+}
+
+.botonHoy:hover:not(:disabled) {
+  background: var(--color-superficie-suave);
+}
+
+.botonHoy:focus-visible {
+  outline: 2px solid var(--color-foco);
+  outline-offset: 2px;
+}
+
+.botonHoy:disabled {
+  color: var(--color-texto-suave);
+  background: var(--color-superficie-suave);
+  border-color: var(--color-borde);
+  cursor: not-allowed;
+}
+
+/* Estados de las sesiones de la semana, con su cantidad. */
+.leyenda {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--espacio-2) var(--espacio-3);
+}
+
+.etiquetaLeyenda {
+  font-size: var(--texto-sm);
+  font-weight: var(--peso-seminegrita);
+  color: var(--color-texto-suave);
+}
+
+.listaLeyenda {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--espacio-2) var(--espacio-3);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.itemEstado {
+  display: inline-flex;
+  align-items: center;
+}
+
+/* Contador dentro del chip, separado del nombre del estado por una raya fina. */
+.cantidadEstado {
+  margin-left: var(--espacio-2);
+  padding-left: var(--espacio-2);
+  font-weight: var(--peso-negrita);
+  border-left: 1px solid currentColor;
+}
+
+.tarjetaResultados {
+  min-width: 0;
+  background: var(--color-superficie);
+  border: 1px solid var(--color-borde);
+  border-radius: var(--radio-lg);
+  box-shadow: var(--sombra-sm);
+}
+
+/* Diálogo del horario: flechas de semana a cada costado de la matriz, que ocupa el alto del diálogo y es lo único
+   que se desplaza (cabecera de días y columna de horas fijas); así no hay un segundo scroll en el diálogo. */
+.horarioConFlechas {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: var(--espacio-3);
+}
+
+.matrizDialogo {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+@media (min-width: 768px) {
+  /* El diálogo mide como máximo el alto de la ventana: se descuentan cabecera, pie y márgenes. */
+  .matrizDialogo {
+    height: max(18rem, calc(100dvh - 19rem));
+  }
+}
+
+@media (max-width: 767px) {
+  /* En pantallas angostas las flechas van arriba, una a cada lado, para no robarle ancho a la matriz. */
+  .horarioConFlechas {
+    grid-template-columns: 1fr 1fr;
+    grid-template-areas:
+      'anterior siguiente'
+      'matriz matriz';
+  }
+
+  .flechaAnterior {
+    grid-area: anterior;
+    justify-self: start;
+  }
+
+  .flechaSiguiente {
+    grid-area: siguiente;
+    justify-self: end;
+  }
+
+  .matrizDialogo {
+    grid-area: matriz;
+  }
+}
+
+.flecha {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 auto;
+  /* Misma altura que los botones de semana, para que se lean como un solo control. */
+  width: calc(var(--tactil-min) - var(--espacio-2));
+  height: calc(var(--tactil-min) - var(--espacio-2));
+  padding: 0;
+  color: var(--color-accion);
+  background: var(--color-superficie);
+  border: 1px solid var(--color-borde-fuerte);
+  border-radius: var(--radio-pildora);
+  cursor: pointer;
+}
+
+.semanasConFlechas {
+  display: flex;
+  align-items: center;
+  gap: var(--espacio-2);
+}
+
+.flecha:hover:not(:disabled) {
+  background: var(--color-accion-suave);
+}
+
+.flecha:focus-visible {
+  outline: 2px solid var(--color-foco);
+  outline-offset: 2px;
+}
+
+.flecha:disabled {
+  color: var(--color-texto-suave);
+  border-color: var(--color-borde);
+  cursor: not-allowed;
+}
+
+.semanasDelMes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--espacio-2);
+}
+
+.semanaBoton {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--espacio-2);
+  height: calc(var(--tactil-min) - var(--espacio-2));
+  padding: 0 var(--espacio-4);
+  font: inherit;
+  font-size: var(--texto-md);
+  font-weight: var(--peso-medio);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  color: var(--color-texto-secundario);
+  background: var(--color-superficie);
+  border: 1px solid var(--color-borde);
+  border-radius: var(--radio-pildora);
+  cursor: pointer;
+}
+
+.semanaBoton:hover {
+  border-color: var(--color-borde-fuerte);
+  background: var(--color-accion-suave);
+}
+
+.semanaBoton:focus-visible {
+  outline: 2px solid var(--color-foco);
+  outline-offset: 2px;
+}
+
+.semanaBoton[aria-pressed='true'] {
+  font-weight: var(--peso-seminegrita);
+  color: var(--color-marca-texto);
+  background: var(--color-primario);
+  border-color: var(--color-primario);
+}
+
+/* Punto: la semana tiene sesiones. Vacío si no tiene. */
+.puntoConSesiones,
+.puntoSinSesiones {
+  flex: 0 0 auto;
+  width: var(--espacio-2);
+  height: var(--espacio-2);
+  border-radius: var(--radio-pildora);
+}
+
+.puntoConSesiones {
+  background: var(--color-accion);
+}
+
+.puntoSinSesiones {
+  border: 1px solid var(--color-borde-fuerte);
+}
+
+.semanaBoton[aria-pressed='true'] .puntoConSesiones {
+  background: var(--color-marca-texto);
+}
+
+.semanaBoton[aria-pressed='true'] .puntoSinSesiones {
+  border-color: var(--color-marca-texto-suave);
+}
+
+@media (max-width: 767px) {
+  .titulo {
+    font-size: var(--texto-xl);
+  }
+
+  .filaFiltros {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .enlaceEdicion {
+    margin-left: 0;
+    flex: 1 1 100%;
+  }
+
+  .campoAnio,
+  .campoEstudiante,
+  .campoFecha {
+    flex: 1 1 auto;
+    width: auto;
+    max-width: none;
+    min-width: 0;
+  }
+
+  .tituloSemana {
+    font-size: var(--texto-base);
+  }
+
+  .barraSemana,
+  .selectorSemana {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .semanaBoton,
+  .flecha {
+    height: var(--tactil-min);
+  }
+
+  .flecha {
+    width: var(--tactil-min);
+  }
+
+  /* En columna el selector debe ocupar una sola «línea»: con `wrap` cada elemento medía lo que su contenido y la fila
+     de semanas se salía de la pantalla. */
+  .selectorSemana {
+    flex-wrap: nowrap;
+  }
+
+  /* Las semanas del mes se desplazan en una sola línea entre las dos flechas; «Ir a hoy» queda debajo. */
+  .semanasConFlechas {
+    flex-wrap: wrap;
+    min-width: 0;
+  }
+
+  .semanasDelMes {
+    flex: 1 1 0;
+    flex-wrap: nowrap;
+    min-width: 0;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  .botonHoy {
+    flex: 1 1 100%;
+    min-height: var(--tactil-min);
+    margin-left: 0;
+  }
+
+  .semanasDelMes::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+/* Docente: casilla «Mostrar omitidas» junto a los botones del pie del horario. */
+.alternarOmitidas {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--espacio-2);
+  min-height: var(--tactil-min);
+  margin-right: auto;
+  font-size: var(--texto-sm);
+  color: var(--color-texto-suave);
+  cursor: pointer;
+}
+
+/* Chip de estado de la leyenda: es un botón que filtra el horario por ese estado. */
+.chipEstado {
+  display: inline-flex;
+  padding: 2px;
+  font: inherit;
+  background: transparent;
+  border: 2px solid transparent;
+  border-radius: var(--radio-pildora);
+  cursor: pointer;
+}
+
+.chipEstado:hover {
+  border-color: var(--color-borde-fuerte);
+}
+
+.chipEstado[aria-pressed='true'] {
+  border-color: var(--color-primario);
+}
+
+.chipEstado:focus-visible {
+  outline: 2px solid var(--color-foco);
+  outline-offset: 2px;
+}
+
+.notaFiltro {
+  font-size: var(--texto-xs);
+  color: var(--color-texto-suave);
+}

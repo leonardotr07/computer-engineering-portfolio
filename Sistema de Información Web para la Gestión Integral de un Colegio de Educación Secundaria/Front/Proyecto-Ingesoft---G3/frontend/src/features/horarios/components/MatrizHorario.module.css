@@ -1,0 +1,461 @@
+.envoltorio {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espacio-3);
+}
+
+/* Pestañas de día: solo en pantallas angostas. */
+.pestanas {
+  display: none;
+  gap: var(--espacio-2);
+  overflow-x: auto;
+}
+
+.pestana {
+  flex: 1 0 auto;
+  min-height: var(--tactil-min);
+  padding: 0 var(--espacio-4);
+  font-size: var(--texto-md);
+  font-weight: var(--peso-seminegrita);
+  color: var(--color-texto-secundario);
+  background: var(--color-superficie);
+  border: 1px solid var(--color-borde-fuerte);
+  border-radius: var(--radio-md);
+  cursor: pointer;
+}
+
+.pestana[aria-pressed='true'] {
+  color: var(--color-marca-texto);
+  background: var(--color-marca);
+  border-color: var(--color-marca);
+}
+
+.pestana:focus-visible {
+  outline: 2px solid var(--color-foco);
+  outline-offset: 2px;
+}
+
+.contenedor {
+  overflow-x: auto;
+  background: var(--color-superficie);
+  border: 1px solid var(--color-borde);
+  border-radius: var(--radio-lg);
+  box-shadow: var(--sombra-sm);
+}
+
+.contenedor:focus-visible {
+  outline: 2px solid var(--color-foco);
+  outline-offset: 2px;
+}
+
+/* Horarios (escritorio): la matriz ocupa el alto disponible y solo ella se desplaza, con la cabecera de días y la
+   columna de horas fijas. En móvil la página se desplaza entera. */
+@media (min-width: 768px) {
+  .envoltorioAjustado {
+    flex: 1 1 auto;
+    min-height: 0;
+  }
+
+  .contenedorAjustado {
+    flex: 1 1 auto;
+    min-height: 0;
+    overflow: auto;
+  }
+}
+
+.cabeceraHora,
+.cabeceraDia {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+}
+
+.cabeceraHora {
+  left: 0;
+  z-index: 3;
+}
+
+.hora {
+  position: sticky;
+  left: 0;
+  z-index: 1;
+}
+
+.tabla {
+  width: 100%;
+  min-width: 52rem;
+  border-collapse: separate;
+  border-spacing: 0;
+  table-layout: fixed;
+}
+
+.cabeceraHora,
+.cabeceraDia {
+  padding: var(--espacio-3) var(--espacio-2);
+  font-size: var(--texto-md);
+  font-weight: var(--peso-seminegrita);
+  color: var(--color-texto);
+  text-align: center;
+  background: var(--color-superficie-suave);
+  border-bottom: 1px solid var(--color-borde);
+}
+
+.cabeceraHora {
+  width: 7.5rem;
+  font-size: var(--texto-xs);
+  letter-spacing: var(--espaciado-letra-ancho);
+  text-transform: uppercase;
+  color: var(--color-texto-suave);
+}
+
+.hora {
+  display: table-cell;
+  padding: var(--espacio-3) var(--espacio-2);
+  text-align: left;
+  vertical-align: top;
+  background: var(--color-superficie-suave);
+  border-bottom: 1px solid var(--color-borde);
+}
+
+.horaRango {
+  display: block;
+  font-size: var(--texto-md);
+  font-weight: var(--peso-seminegrita);
+  color: var(--color-texto);
+  white-space: nowrap;
+}
+
+.etiquetaReceso {
+  display: block;
+  margin-top: var(--espacio-1);
+  font-size: var(--texto-xs);
+  font-weight: var(--peso-seminegrita);
+  color: var(--tono-ambar-texto);
+  text-transform: uppercase;
+  letter-spacing: var(--espaciado-letra-ancho);
+}
+
+.celda {
+  position: relative;
+  height: 8rem;
+  padding: var(--espacio-1) var(--espacio-2);
+  vertical-align: top;
+  border-bottom: 1px solid var(--color-borde);
+  border-left: 1px solid var(--color-borde);
+}
+
+.recessoCelda {
+  height: 2rem;
+  background: var(--tono-ambar-fondo);
+  vertical-align: middle;
+}
+
+.recessoTexto {
+  display: block;
+  font-size: var(--texto-xs);
+  font-weight: var(--peso-seminegrita);
+  letter-spacing: var(--espaciado-letra-ancho);
+  text-align: center;
+  text-transform: uppercase;
+  color: var(--tono-ambar-texto);
+}
+
+.envoltura {
+  position: absolute;
+  inset: var(--espacio-1) var(--espacio-2);
+}
+
+.vacio,
+.bloque {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  height: 100%;
+  min-height: 3.5rem;
+  border-radius: var(--radio-md);
+}
+
+.vacio {
+  align-items: center;
+  justify-content: center;
+  gap: var(--espacio-1);
+  font-size: var(--texto-md);
+  font-weight: var(--peso-seminegrita);
+  /* «Asignar» y su ícono solo aparecen al pasar el cursor o enfocar la celda (menos ruido visual). */
+  color: transparent;
+  background: var(--color-superficie);
+  border: 1px dashed var(--color-borde);
+  cursor: pointer;
+  transition: background var(--transicion);
+}
+
+.vacio:hover:not(:disabled),
+.vacio:focus-visible:not(:disabled) {
+  color: var(--color-accion);
+  background: var(--color-accion-suave);
+  border-color: var(--color-accion);
+}
+
+/* Sin relaciones curso-docente: celdas atenuadas y sin acción. */
+.vacio:disabled {
+  background: var(--color-superficie-suave);
+  cursor: not-allowed;
+  opacity: var(--opacidad-deshabilitado);
+}
+
+/* En pantallas táctiles no hay hover: la acción queda siempre visible. */
+@media (hover: none) {
+  .vacio:not(:disabled) {
+    color: var(--color-accion);
+  }
+}
+
+.bloque {
+  gap: var(--espacio-1);
+  padding: var(--espacio-2) var(--espacio-3);
+  text-align: left;
+  color: var(--tono-texto);
+  background: var(--tono-fondo);
+  border: 2px solid var(--tono-borde);
+  box-shadow: inset 5px 0 0 var(--tono-borde), var(--sombra-sm);
+  cursor: pointer;
+  transition: filter var(--transicion), transform var(--transicion);
+}
+
+.bloque:hover {
+  filter: brightness(0.98);
+  transform: translateY(-1px);
+}
+
+.vacio:focus-visible,
+.bloque:focus-visible,
+.botonQuitar:focus-visible {
+  outline: 2px solid var(--color-foco);
+  outline-offset: 2px;
+}
+
+/* Bloque nuevo o modificado sin guardar: franja ámbar a la izquierda. */
+.cambiado {
+  border-left: var(--borde-acento) solid var(--tono-ambar-texto);
+}
+
+/* Docente ocupado en otra sección a la misma hora. */
+.choque {
+  background: var(--color-peligro-fondo);
+  border-color: var(--color-peligro-texto);
+}
+
+.avisoChoque {
+  display: flex;
+  align-items: center;
+  gap: var(--espacio-1);
+  font-size: var(--texto-xs);
+  font-weight: var(--peso-seminegrita);
+  color: var(--color-peligro-texto);
+}
+
+/* Bloque rechazado por el backend al intentar guardar la sección. */
+.conflicto {
+  background: var(--color-peligro-fondo);
+  border-color: var(--color-peligro-texto);
+  border-style: dashed;
+  box-shadow: inset 5px 0 0 var(--color-peligro-texto), var(--sombra-sm);
+}
+
+.conflictoResaltado {
+  outline: 3px solid var(--color-foco);
+  outline-offset: 2px;
+}
+
+.etiquetaConflicto {
+  display: flex;
+  align-items: center;
+  gap: var(--espacio-1);
+  margin-top: auto;
+  padding-top: var(--espacio-1);
+  font-size: var(--texto-xs);
+  font-weight: var(--peso-seminegrita);
+  color: var(--color-peligro-texto);
+}
+
+.botonQuitar {
+  position: absolute;
+  top: var(--espacio-1);
+  right: var(--espacio-1);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--tamano-avatar-sm);
+  height: var(--tamano-avatar-sm);
+  min-height: 0;
+  padding: 0;
+  color: var(--color-peligro-texto);
+  background: var(--color-superficie);
+  border: 1px solid var(--color-borde-fuerte);
+  border-radius: var(--radio-sm);
+  cursor: pointer;
+  opacity: 0;
+}
+
+.envoltura:hover .botonQuitar,
+.botonQuitar:focus-visible {
+  opacity: 1;
+}
+
+.botonQuitar:hover {
+  background: var(--color-peligro-fondo);
+}
+
+/* En pantallas táctiles no hay hover: el botón queda siempre visible. */
+@media (hover: none) {
+  .botonQuitar {
+    opacity: 1;
+  }
+}
+
+.curso {
+  display: -webkit-box;
+  padding-right: var(--espacio-6);
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  font-size: var(--texto-md);
+  font-weight: var(--peso-negrita);
+  color: var(--tono-texto);
+  overflow-wrap: anywhere;
+}
+
+.detalle {
+  display: flex;
+  align-items: center;
+  gap: var(--espacio-1);
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: var(--texto-xs);
+  color: var(--tono-texto);
+  opacity: 0.88;
+}
+
+.bloqueSesion {
+  padding-right: var(--espacio-2);
+  padding-left: var(--espacio-2);
+}
+
+.cursoSesion {
+  padding-right: 0;
+  word-break: normal;
+  overflow-wrap: break-word;
+}
+
+.detalleSeccion {
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  line-height: 1.2;
+  text-overflow: clip;
+  white-space: normal;
+}
+
+.estadoSesion {
+  align-self: flex-start;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+  font-size: var(--texto-xs);
+  white-space: normal;
+}
+
+/* Sesión omitida: se mantiene visible, pero atenuada para no confundirla con un error. */
+.sesionOmitida {
+  opacity: 0.6;
+  border-style: dashed;
+  filter: grayscale(0.25);
+}
+
+.sesionSeleccionable {
+  width: 100%;
+  font: inherit;
+  text-align: left;
+}
+
+.sesionSeleccionable:focus-visible {
+  outline: 2px solid var(--color-foco);
+  outline-offset: 2px;
+}
+
+/* Celda sobre la que se suelta un bloque arrastrado. */
+.celda.destino {
+  background: var(--color-accion-suave);
+  outline: 2px dashed var(--color-accion);
+  outline-offset: -4px;
+}
+
+.bloque[draggable='true']:active {
+  cursor: grabbing;
+}
+
+.recreo {
+  padding: var(--espacio-3) var(--espacio-4);
+  font-size: var(--texto-xs);
+  font-weight: var(--peso-seminegrita);
+  letter-spacing: var(--espaciado-letra-ancho);
+  text-transform: uppercase;
+  text-align: center;
+  color: var(--tono-ambar-texto);
+  background: var(--tono-ambar-fondo);
+  border-bottom: 1px solid var(--color-borde);
+}
+
+/* Columna de hoy en la consulta: se distingue del resto sin cambiar el tono de cabecera. */
+.cabeceraHoy {
+  color: var(--color-accion);
+  background: var(--color-accion-suave);
+  box-shadow: inset 0 -3px 0 var(--color-accion);
+}
+
+.fechaDia {
+  display: block;
+  font-size: var(--texto-xs);
+  font-weight: var(--peso-medio);
+  text-transform: none;
+}
+
+/* Tono por curso: colores más contrastados para distinguir cada materia. */
+.tonoMarino { --tono-fondo: #DCE7FF; --tono-borde: #6E8FE8; --tono-texto: #14327A; }
+.tonoAcero { --tono-fondo: #DFF3FF; --tono-borde: #5BB8E8; --tono-texto: #0B4F6C; }
+.tonoCiruela { --tono-fondo: #F1E3FF; --tono-borde: #B57BEA; --tono-texto: #5B1C8A; }
+.tonoTurquesa { --tono-fondo: #D5FAF2; --tono-borde: #38C7AC; --tono-texto: #0C5F54; }
+.tonoIndigo { --tono-fondo: #E4E7FF; --tono-borde: #7C86E8; --tono-texto: #2F3A9E; }
+.tonoCian { --tono-fondo: #D8F8FD; --tono-borde: #35C2D9; --tono-texto: #0B5D6E; }
+.tonoRosa { --tono-fondo: #FFE2F1; --tono-borde: #EA72B4; --tono-texto: #8D1455; }
+.tonoVioleta { --tono-fondo: #EDE2FF; --tono-borde: #9C6BE0; --tono-texto: #4C1D95; }
+
+@media (max-width: 767px) {
+  .pestanas {
+    display: flex;
+  }
+
+  .tabla {
+    min-width: 0;
+  }
+
+  .cabeceraHora {
+    width: 7rem;
+  }
+
+  /* Un día a la vez. */
+  .dia:not(.diaActivo) {
+    display: none;
+  }
+}
+
+/* Indicadores de asistencia dentro del bloque de una sesión (solo en el horario del docente). */
+.indicadoresAsistencia {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}

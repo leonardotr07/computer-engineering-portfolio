@@ -1,0 +1,264 @@
+/* Mismo orden y ritmo que Cursos, Usuarios y Matrículas: título, selección y contenido. Aquí el contenido son las
+   tarjetas de evaluaciones (6 por página); los formularios y las notas van en minipantallas, así que la página no crece. */
+.pagina {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espacio-3);
+}
+
+/* Barra de título (GUI §6): título y descripción en la misma línea. */
+.cabecera {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--espacio-3);
+}
+
+.textoCabecera {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--espacio-1) var(--espacio-3);
+  min-width: 0;
+}
+
+.titulo {
+  margin: 0;
+  font-size: var(--texto-titulo);
+  font-weight: var(--peso-negrita);
+  color: var(--color-texto);
+}
+
+.descripcion {
+  margin: 0;
+  font-size: var(--texto-sm);
+  color: var(--color-texto-suave);
+}
+
+/* Curso y sección con «Actualizar»; el año vigente al otro extremo. */
+.filtros {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: var(--espacio-3);
+  min-width: 0;
+}
+
+/* Subtítulo del grupo de chips: mismo estilo que los de Usuarios, Matrículas y Año escolar. */
+.grupoSeccion {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espacio-1);
+  min-width: 0;
+}
+
+.grupoSeccion .rotulo {
+  font-size: var(--texto-xs);
+  letter-spacing: var(--espaciado-letra-ancho);
+  text-transform: uppercase;
+}
+
+.anio {
+  display: flex;
+  align-items: center;
+  gap: var(--espacio-2);
+  margin-left: auto;
+  min-height: var(--tactil-min);
+}
+
+.rotulo {
+  font-size: var(--texto-sm);
+  font-weight: var(--peso-seminegrita);
+  color: var(--color-texto-suave);
+}
+
+.zona {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espacio-3);
+  min-width: 0;
+}
+
+.encabezadoZona {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--espacio-3);
+}
+
+.textoZona {
+  min-width: 0;
+}
+
+.tituloZona {
+  margin: 0;
+  font-size: var(--texto-lg);
+  font-weight: var(--peso-negrita);
+  color: var(--color-texto);
+  overflow-wrap: anywhere;
+}
+
+.resumen {
+  margin: var(--espacio-1) 0 0;
+  font-size: var(--texto-sm);
+  color: var(--color-texto-suave);
+}
+
+.acciones {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--espacio-3);
+}
+
+/* Botones: un solo primario («Crear evaluación») y un secundario, como en Matrículas y Año escolar. */
+.botonPrimario,
+.botonSecundario {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--espacio-2);
+  min-height: var(--tactil-min);
+  padding: 0 var(--espacio-4);
+  font: inherit;
+  font-size: var(--texto-md);
+  font-weight: var(--peso-seminegrita);
+  white-space: nowrap;
+  border-radius: var(--radio-md);
+  cursor: pointer;
+  transition: background var(--transicion);
+}
+
+.botonPrimario {
+  color: #fff;
+  background: var(--color-primario);
+  border: 1px solid var(--color-primario);
+}
+
+.botonPrimario:hover:not(:disabled) {
+  background: var(--color-primario-hover);
+}
+
+.botonPrimario:active:not(:disabled) {
+  background: var(--color-primario-activo);
+}
+
+.botonSecundario {
+  color: var(--color-texto-secundario);
+  background: var(--color-superficie);
+  border: 1px solid var(--color-borde-fuerte);
+}
+
+.botonSecundario:hover:not(:disabled) {
+  background: var(--color-superficie-suave);
+}
+
+.botonPrimario:focus-visible,
+.botonSecundario:focus-visible {
+  outline: 2px solid var(--color-foco);
+  outline-offset: 2px;
+}
+
+/* Deshabilitado pero legible: gris neutro, sin atenuar el texto. */
+.botonPrimario:disabled,
+.botonSecundario:disabled {
+  color: var(--color-texto-suave);
+  background: var(--color-superficie-suave);
+  border-color: var(--color-borde);
+  cursor: not-allowed;
+}
+
+.contenedorEstado {
+  overflow: hidden;
+  background: var(--color-superficie);
+  border: 1px solid var(--color-borde);
+  border-radius: var(--radio-lg);
+  box-shadow: var(--sombra-sm);
+}
+
+.rejilla {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--espacio-4);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* Tarjetas de una misma fila con la misma altura. */
+.rejilla > li {
+  display: flex;
+}
+
+.rejilla > li > * {
+  flex: 1 1 auto;
+}
+
+/* Pie de la zona: acciones a la izquierda y paginador a la derecha. */
+.pie {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--espacio-3);
+  padding-top: var(--espacio-2);
+}
+
+/* Dos columnas desde tablets: las tarjetas son anchas y su texto no se aprieta. */
+@media (min-width: 768px) {
+  .rejilla {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* Escritorio: la página ocupa el alto del área principal y solo la rejilla de tarjetas se desplaza (el pie con el
+   paginador queda siempre a la vista), como en Cursos. */
+@media (min-width: 768px) {
+  .pagina {
+    flex: 1 1 auto;
+    min-height: 0;
+  }
+
+  .pagina > * {
+    flex-shrink: 0;
+  }
+
+  .pagina > .zona {
+    flex: 1 1 auto;
+    min-height: 0;
+  }
+
+  .zonaRejilla {
+    flex: 1 1 auto;
+    min-height: 0;
+    overflow-y: auto;
+    /* Espacio para que la sombra y el foco de las tarjetas no se recorten. */
+    padding: 2px;
+    margin: -2px;
+    display: flex;
+    flex-direction: column;
+  }
+
+  /* Página completa: las filas de tarjetas se reparten el alto sobrante, sin hueco antes del paginador. Cada fila
+     mide como mínimo lo que ocupa su contenido. */
+  .rejillaLlena {
+    flex: 1 1 auto;
+    grid-auto-rows: minmax(max-content, 1fr);
+  }
+}
+
+@media (max-width: 767px) {
+  .anio {
+    margin-left: 0;
+  }
+
+  .acciones {
+    width: 100%;
+  }
+
+  .acciones > * {
+    flex: 1 1 100%;
+  }
+}

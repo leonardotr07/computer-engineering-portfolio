@@ -1,0 +1,104 @@
+/* Mismo patrón que Pagos, Usuarios y Matrículas: la página ocupa el alto del área principal y solo la zona de
+   compromisos se desplaza por dentro; así no hay doble scroll. */
+.pagina {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espacio-3);
+}
+
+@media (min-width: 768px) {
+  .pagina {
+    flex: 1 1 auto;
+    min-height: 0;
+  }
+
+  .pagina > * {
+    flex-shrink: 0;
+  }
+
+  .pagina > .resultados {
+    flex: 1 1 auto;
+    min-height: 12rem;
+  }
+}
+
+/* Barra de título (GUI §6): título y descripción en la misma línea. */
+.cabecera {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--espacio-3);
+}
+
+.textoCabecera {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--espacio-1) var(--espacio-3);
+  min-width: 0;
+}
+
+.titulo {
+  margin: 0;
+  font-size: var(--texto-titulo);
+  font-weight: var(--peso-negrita);
+  color: var(--color-texto);
+}
+
+.descripcion {
+  margin: 0;
+  font-size: var(--texto-sm);
+  color: var(--color-texto-suave);
+}
+
+.filtros {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: var(--espacio-3) var(--espacio-4);
+}
+
+.contexto {
+  align-self: center;
+  margin-top: var(--espacio-5);
+}
+
+.resultados {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+
+/* Muchos compromisos: una tabla en una tarjeta, y solo la tabla se desplaza (mismo patrón que Pagos del admin). */
+.tarjetaTabla {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  min-height: 0;
+  overflow: hidden;
+  background: var(--color-superficie);
+  border: 1px solid var(--color-borde);
+  border-radius: var(--radio-lg);
+  box-shadow: var(--sombra-sm);
+}
+
+@media (max-width: 767px) {
+  .tarjetaTabla {
+    background: transparent;
+    border: 0;
+    box-shadow: none;
+  }
+}
+
+@media (max-width: 767px) {
+  .filtros {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .contexto {
+    align-self: flex-start;
+    margin-top: 0;
+  }
+}

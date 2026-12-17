@@ -8,11 +8,11 @@ Hola, mi nombre es Leonardo Tueros. Soy un apasionado de la ingeniería informá
 
 Mi formación en pregrado me ha dado una base sólida en ciencias de la computación, pero mi interés es la **curiosidad por construir sistemas robustos, eficientes y que resuelvan problemas del mundo real**.
 
-Este repositorio centraliza tres líneas de trabajo principales:
+Este repositorio centraliza cuatro líneas de trabajo principales:
 
 1.  **Fundamentos de Sistemas** (Algoritmos y Estructuras de Datos en C/C++).
 2.  **Desarrollo Empresarial** (Sistema transaccional con Java + Dashboard BI).
-3.  **Trabajo Colaborativo** (Proyecto grupal WearDrop).
+3.  **Trabajo Colaborativo** (Proyectos grupales WearDrop y EduCoders).
 
 ---
 
@@ -83,16 +83,47 @@ Una vez con el software realizado. Me encargue del despliegue de la aplicación 
 
 ---
 
+### Proyecto Grupal: EduCoders - Sistema de Información Web para la Gestión Integral de un Colegio de Educación Secundaria - *Gestión Académica y Trabajo en Equipo*
+
+**EduCoders** es un sistema de información web desarrollado en equipo como parte del curso de **Ingeniería de Software** (Grupo 3). Su objetivo es digitalizar y centralizar la gestión integral de un colegio de educación secundaria, cubriendo procesos académicos, administrativos y financieros a través de cuatro roles: **Administrador, Docente, Estudiante y Apoderado**.
+
+Para este software, fue desarrollado por un equipo de 10 personas usando un marco de trabajo ágil (Scrum/Kanban)
+
+**Módulos implementados:**
+- **Matrícula y Pagos:** periodos de matrícula, registro de matrículas, carga masiva de matrículas con vista previa y confirmación, compromisos de pago, registro/validación de pagos y devoluciones.
+- **Gestión Académica y Motor de Evaluación:** años académicos, grados, secciones, cursos, competencias, asignaciones docente-curso, evaluaciones, notas, notas por competencia, revisión de notas y generación de **libretas parciales de notas en PDF**.
+- **Asistencia:** registro de asistencia de estudiantes y docentes, reportes de inasistencias y cierre automático de sesiones mediante tareas programadas.
+- **Matriz de Horarios:** aulas, bloques horario, sesiones de clase, generación y vista previa de horarios, carga masiva y gestión de omisiones.
+- **Seguridad y Auditoría:** autenticación con **JWT**, recuperación de contraseña mediante código, gestión de usuarios, docentes, estudiantes y apoderados (incluida carga masiva), auditoría de acciones y registro de logs de error.
+- **Rendimiento y Consultas:** visualización del rendimiento académico, horarios y libretas según el rol del usuario.
+
+**Stack Tecnológico utilizado:**
+- **Backend:** Java 17 con Spring Boot 3.3.5 (Spring Web, Spring Data JPA, Spring Security + JWT, Spring Mail), PDFBox para generación de PDF, Apache POI y Commons CSV para cargas masivas desde Excel/CSV, Cloudinary para archivos y Docker para el despliegue.
+- **Frontend:** React 18 + Vite + React Router, con CSS Modules, cliente HTTP propio con manejo de sesión JWT y pruebas con Vitest + Testing Library.
+- **Base de Datos:** MySQL (33 tablas) con esquema relacional versionado en scripts SQL.
+- **Despliegue:** Frontend desplegado en **Vercel** ([ver aplicación](https://proyecto-ingesoft-g3-olive.vercel.app/iniciar-sesion)) y backend preparado para contenedores Docker.
+
+**Mis contribuciones en este proyecto:**
+1. **Estructura base del proyecto:** definición de la arquitectura de paquetes del backend por dominio, entidades JPA con herencia `JOIN` y conectividad con front y back.
+2. **Seguridad y gestión de usuarios:** autenticación de docentes, estudiantes y apoderados, gestión de usuarios (editar, desactivar, reactivar), auditorías y resolución de incompatibilidades con el esquema de la base de datos.
+3. **Módulo académico:** integración y CRUD de cursos y competencias (HU-EVAL-08, HU-EVAL-10), años académicos, secciones con docente tutor obligatorio y asignación de alumnos a sección.
+4. **Motor de evaluación y libretas:** creación de evaluaciones (HU-EVAL-01), registro de notas por docente asignado (HU-EVAL-02) y visualización por estudiante y apoderado (HU-EVAL-03), integración front-back de los flujos de evaluación y libretas parciales de notas (HU-EVAL-04, 05, 06), con validaciones y correcciones sobre los scripts de BD v3.1.
+
+PD: Mis aportes fueron en todas las fases del proyecto: Requisitos (HU's), Diagrama de Clases, Documento de Arquitectura, BackEnd y FrontEnd de módulos como: Usuarios, Notas, Pagos, Tutor, etc; y algunas modificaciones de versiones en los scripts de la Base de Datos.
+
+
+---
+
 ## Habilidades Técnicas Globales
 
 | Categoría | Tecnologías / Herramientas |
 | :--- | :--- |
-| **Lenguajes (Alto y Bajo Nivel)** | C, C++, Java, C#, Python |
-| **Frameworks y Plataformas** | Spring Boot 3, .NET 8 (Blazor), JPA/Hibernate |
+| **Lenguajes (Alto y Bajo Nivel)** | C, C++, Java, C#, JavaScript, Python |
+| **Frameworks y Plataformas** | Spring Boot 3, Spring Security + JWT, React 18 + Vite, .NET 8 (Blazor), JPA/Hibernate |
 | **Bases de Datos** | PostgreSQL y MySQL|
 | **BI y Analítica** | Power BI (DAX, Modelado Estrella) |
-| **Herramientas y DevOps** | Git, GitHub Actions (CI/CD), Docker, Linux (Bash/Sh) |
-| **Metodologías** | Arquitectura Hexagonal, TDD |
+| **Herramientas y DevOps** | Git, GitHub Actions (CI/CD), Docker, Vercel, Linux (Bash/Sh) |
+| **Metodologías** | Arquitectura Hexagonal, TDD, Scrum/Kanban |
 
 ---
 
