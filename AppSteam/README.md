@@ -10,7 +10,7 @@ AppSteam/
 ├── .gitignore
 ├── .env.example     # Plantilla de variables (copia a .env, que no se versiona)
 ├── backend/         # Spring Boot 4.2.1 + Gradle 9.9 (bytecode Java 21)
-└── frontend/        # React + Vite + TypeScript — pendiente (Fase 2)
+└── frontend/        # React 19 + Vite 8 + TypeScript 7 + Tailwind 4 + TanStack Query
 ```
 
 ## Primera idea a implementar
@@ -33,10 +33,16 @@ cd backend
 # Tests
 .\gradlew.bat test
 
-# Frontend (http://localhost:5173, con proxy /api -> :8080) — Fase 2
+# Frontend (http://localhost:5173, con proxy /api -> :8080)
 cd frontend
-npm run dev
+npm install        # solo la primera vez
+npm run dev        # muestra el estado del backend (ping) en el navegador
+npm run build      # tsc -b && vite build -> dist/
+npm run lint       # oxlint
 ```
+
+> En produccion el frontend usa `VITE_API_BASE_URL` (ver `frontend/.env.example`).
+> El frontend nunca conoce `STEAM_API_KEY` ni llama a Steam directamente.
 
 ## Secretos
 

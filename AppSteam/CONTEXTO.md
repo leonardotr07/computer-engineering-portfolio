@@ -385,11 +385,12 @@ Se recomienda empezar por **una sola idea**, hacer un MVP enseñable y dejar las
 
 | Aspecto | Decisión |
 |---|---|
-| Framework | **React 18 + Vite + TypeScript** |
+| Framework | **React 19 + Vite 8 + TypeScript 7** |
 | IDE | VS Code |
-| Estado de servidor | **TanStack Query** (React Query) |
-| Cliente HTTP | `fetch` tipado generado desde OpenAPI (`openapi-typescript`) |
-| Estilos | CSS Modules o **Tailwind** (a elegir; no bloquea) |
+| Estado de servidor | **TanStack Query 5** (React Query) |
+| Cliente HTTP | `fetch` tipado (`src/api/client.ts`); tipos generados desde OpenAPI (`openapi-typescript`) en Fase 4 |
+| Estilos | **Tailwind CSS 4** (plugin `@tailwindcss/vite`) |
+| Lint | **oxlint** (plantilla de Vite 8) |
 | Renderizado | Sin SSR: **SPA estática** |
 
 ### 8.3 Compatibilidad de la Steam Web API con el stack
