@@ -1,0 +1,38 @@
+# ============================================
+# Secretos / configuración local (no versionar)
+# ============================================
+application-local.yml
+**/application-local.yml
+.env
+.env.*
+!.env.example
+
+# ============================================
+# Node / Frontend
+# ============================================
+node_modules/
+dist/
+dist-ssr/
+*.local
+npm-debug.log*
+yarn-error.log*
+
+# ============================================
+# Gradle / Backend
+# ============================================
+backend/.gradle/
+backend/build/
+!**/gradle/wrapper/gradle-wrapper.jar
+
+# ============================================
+# Editores / IDE
+# ============================================
+.idea/
+*.iml
+.vscode/
+
+# ============================================
+# Sistema operativo
+# ============================================
+.DS_Store
+Thumbs.db

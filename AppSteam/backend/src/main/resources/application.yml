@@ -1,0 +1,45 @@
+spring:
+  application:
+    name: steamkit-backend
+  # Carga el .env del repo (AppSteam/.env) como propiedades si existe.
+  # Las variables de entorno del sistema tienen prioridad sobre este archivo.
+  config:
+    import:
+      - "optional:file:../.env[.properties]"
+      - "optional:file:.env[.properties]"
+  # En local se usa H2 en memoria hasta montar Postgres (Fase 4).
+  # En Render se configurara con SPRING_DATASOURCE_URL / USERNAME / PASSWORD.
+  datasource:
+    url: ${SPRING_DATASOURCE_URL:jdbc:h2:mem:steamkit;DB_CLOSE_DELAY=-1;DB_CLOSE_ON_EXIT=FALSE}
+    username: ${SPRING_DATASOURCE_USERNAME:sa}
+    password: ${SPRING_DATASOURCE_PASSWORD:}
+
+server:
+  port: ${SERVER_PORT:8080}
+
+steam:
+  api-key: ${STEAM_API_KEY:}
+  api-base-url: ${STEAM_API_BASE_URL:https://api.steampowered.com}
+  store-api-base-url: ${STEAM_STORE_API_BASE_URL:https://store.steampowered.com/api}
+  store-country: ${STEAM_STORE_COUNTRY:US}
+  store-language: ${STEAM_STORE_LANGUAGE:english}
+
+cors:
+  allowed-origins: ${CORS_ALLOWED_ORIGINS:}
+
+cache:
+  ttl:
+    appdetails-seconds: ${CACHE_TTL_APPDETAILS_SECONDS:604800}
+    news-seconds: ${CACHE_TTL_NEWS_SECONDS:3600}
+    owned-games-seconds: ${CACHE_TTL_OWNED_GAMES_SECONDS:3600}
+
+logging:
+  level:
+    # NO subir a DEBUG: la API key de Steam viaja en la query string.
+    org.springframework.web.client: INFO
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info

@@ -1,0 +1,53 @@
+# AppSteam
+
+Herramientas para Steam y videojuegos. El brief completo (ideas, arquitectura, decisiones técnicas y de despliegue) está en [`CONTEXTO.md`](./CONTEXTO.md).
+
+## Estructura
+
+```
+AppSteam/
+├── CONTEXTO.md      # Brief del proyecto
+├── .gitignore
+├── .env.example     # Plantilla de variables (copia a .env, que no se versiona)
+├── backend/         # Spring Boot 4.2.1 + Gradle 9.9 (bytecode Java 21)
+└── frontend/        # React + Vite + TypeScript — pendiente (Fase 2)
+```
+
+## Primera idea a implementar
+
+**Idea 17 — "Resumen de parches"**: recoge notas de parche recientes de los juegos seguidos vía Steam Web API (`GetNewsForApp`) y las muestra resumidas en 3–4 líneas.
+
+## Arranque local
+
+```powershell
+# Backend (http://localhost:8080)
+# El backend lee AppSteam/.env automáticamente vía spring.config.import
+cd backend
+.\gradlew.bat bootRun
+
+# Comprobaciones
+#   GET http://localhost:8080/api/v1/ping       -> {"status":"ok",...}
+#   GET http://localhost:8080/actuator/health   -> {"status":"UP"}
+#   Swagger UI: http://localhost:8080/swagger-ui.html
+
+# Tests
+.\gradlew.bat test
+
+# Frontend (http://localhost:5173, con proxy /api -> :8080) — Fase 2
+cd frontend
+npm run dev
+```
+
+## Secretos
+
+- `STEAM_API_KEY` y `DATABASE_URL` **nunca** se commitean.
+- En local: variables de entorno o `backend/src/main/resources/application-local.yml` (ignorado por git).
+- En producción: variables de entorno de Render. El frontend (Vercel) solo conoce `VITE_API_BASE_URL`.
+- La API key se obtiene en <https://steamcommunity.com/dev/apikey>.
+
+## Reglas clave (resumen de §8.3 de CONTEXTO.md)
+
+- **React nunca llama a Steam directamente**: el backend Spring Boot es el único cliente.
+- `appdetails` devuelve JSON con clave dinámica → se parsea con `Map<String, JsonNode>` comprobando `success`.
+- Caché (Caffeine + Postgres) y throttler obligatorios para `appdetails`.
+- Aviso de atribución "Datos de Steam" en el pie.
