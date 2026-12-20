@@ -135,8 +135,7 @@ Esperado:
   (`rtime_last_played` descendente) el último juego que abriste en Steam sale primero. Para
   otras cuentas Steam omite `rtime_last_played`; entonces el backend usa
   `GetRecentlyPlayedGames` y ordena por tiempo jugado en las últimas 2 semanas
-  (`playtime_2weeks` descendente), una aproximación al último jugado, y devuelve un `note`
-  general indicándolo.
+  (`playtime_2weeks` descendente).
 - Prueba de orden: abre Left 4 Dead 2 y luego Geometry Dash; tras sincronizar con Steam,
   Geometry Dash debe salir antes que Left 4 Dead 2 aunque L4D2 tenga una noticia más reciente.
 - Cada juego trae `name` con el nombre real y sus `patches` del periodo; si un juego no tiene
@@ -246,10 +245,10 @@ Abre `http://localhost:5173`.
 9. **Modo Steam ID**: con tu SteamID64 y perfil público se muestran hasta 10 juegos con su
    nombre real, ordenados por último jugado (el último que abriste en Steam, primero); los
    juegos prestados de la biblioteca familiar aparecen con la etiqueta "Biblioteca familiar".
-   Con otra cuenta de la familia cuyo perfil no es el dueño de la API key, el orden se aproxima
-   con la actividad de las últimas 2 semanas y se muestra un aviso azul indicándolo; si esa
-   cuenta no expone actividad reciente, aparece el aviso y no se listan juegos. Con perfil
-   privado, el error explicativo.
+   Con otra cuenta de la familia cuyo perfil no es el dueño de la API key, el orden se calcula
+   con la actividad de las últimas 2 semanas y no se muestra ningún aviso; si esa cuenta no
+   expone actividad reciente, aparece el aviso y no se listan juegos. Con perfil privado, el
+   error explicativo.
 10. **Días**: repite la misma búsqueda con 7, 30 y 90 días y comprueba que cambian las notas y
     el texto "últimos N días". (El frontend reutiliza caché de TanStack Query si repites
     exactamente la misma búsqueda.)

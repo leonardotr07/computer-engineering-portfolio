@@ -217,7 +217,7 @@ class PatchNewsServiceTest {
 		assertEquals(230410L, response.games().get(1).appId());
 		assertEquals("Warframe", response.games().get(1).name(), "Usa el nombre de la biblioteca si falta en recientes");
 		assertFalse(response.games().get(1).familyShared());
-		assertEquals(PatchNewsService.RECENT_ORDER_NOTE, response.note());
+		assertNull(response.note());
 		assertEquals(List.of("76561198338274005:0"), steamClient.recentCalls());
 	}
 

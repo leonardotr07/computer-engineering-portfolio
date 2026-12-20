@@ -64,9 +64,9 @@ curl.exe -s "http://localhost:8080/api/v1/games/search?q=left%204%20dead%202"
   y los juegos prestados de la biblioteca familiar se marcan con `familyShared: true`.
   Si `GetOwnedGames` trae `rtime_last_played` (cuenta dueña de la API key) se ordena por último
   jugado exacto; para otras cuentas Steam omite esa fecha y se usa
-  `IPlayerService/GetRecentlyPlayedGames` como aproximación (actividad de las últimas 2 semanas),
-  con `note` explicándolo. Si no hay actividad reciente visible, `games` viene vacío con un
-  aviso en `note` en lugar de mostrar juegos arbitrarios.
+  `IPlayerService/GetRecentlyPlayedGames` (actividad de las últimas 2 semanas). Si no hay
+  actividad reciente visible, `games` viene vacío con un aviso en `note` en lugar de mostrar
+  juegos arbitrarios.
 - `400`: parámetros inválidos, perfil privado/inexistente o `appIds`/`steamId` incorrectos.
 - `502`: Steam no respondió para ningún juego (`error: "steam_unavailable"`).
 - Fallo parcial: `200` con `note` en el juego afectado.

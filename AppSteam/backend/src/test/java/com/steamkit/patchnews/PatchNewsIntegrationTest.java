@@ -265,7 +265,7 @@ class PatchNewsIntegrationTest {
 
 		mockMvc.perform(get("/api/v1/patches").param("steamId", otherSteamId))
 				.andExpect(status().isOk())
-				.andExpect(jsonPath("$.note").value(PatchNewsService.RECENT_ORDER_NOTE))
+				.andExpect(jsonPath("$.note").isEmpty())
 				.andExpect(jsonPath("$.games.length()").value(3))
 				.andExpect(jsonPath("$.games[0].appId").value(5037200))
 				.andExpect(jsonPath("$.games[0].name").value("just volleyball"))

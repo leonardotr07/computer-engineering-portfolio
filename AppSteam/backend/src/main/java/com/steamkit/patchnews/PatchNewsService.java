@@ -44,7 +44,6 @@ public class PatchNewsService {
 	static final String ATTRIBUTION = "Datos de Steam";
 	static final String STEAM_NEWS_URL = "https://store.steampowered.com/news/app/";
 	static final String PARTIAL_ERROR_NOTE = "No se pudieron obtener noticias de Steam para este juego";
-	static final String RECENT_ORDER_NOTE = "Steam no expone la fecha exacta de ultimo jugado para otras cuentas; el orden se aproxima con la actividad de las ultimas 2 semanas";
 	static final String NO_RECENT_ACTIVITY_NOTE = "Steam no expone actividad reciente para esta cuenta. Revisa en Steam que los detalles del juego y el tiempo de juego sean publicos";
 	static final int RECENT_GAMES_COUNT_ALL = 0;
 
@@ -135,7 +134,7 @@ public class PatchNewsService {
 					return new Target(game.appid(), name, shared);
 				})
 				.toList();
-		return fetchPatches(targets, days, false, RECENT_ORDER_NOTE);
+		return fetchPatches(targets, days, false, null);
 	}
 
 	private PatchesResponse fetchPatches(List<Target> targets, Integer requestedDays,
