@@ -1,4 +1,4 @@
-import { PingStatus } from './components/PingStatus'
+import { PatchNewsPage } from './features/patchnews/PatchNewsPage'
 
 export default function App() {
   return (
@@ -18,8 +18,8 @@ export default function App() {
         </div>
       </header>
 
-      <main className="mx-auto flex w-full max-w-5xl flex-1 flex-col items-center justify-center gap-6 px-6 py-12">
-        <PingStatus />
+      <main className="mx-auto flex w-full max-w-5xl flex-1 flex-col items-center gap-6 px-6 py-12">
+        <PatchNewsPage />
       </main>
 
       <footer className="border-t border-slate-800/80 py-4 text-center text-xs text-slate-500">

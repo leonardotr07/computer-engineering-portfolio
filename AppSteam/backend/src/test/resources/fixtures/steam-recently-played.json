@@ -1,0 +1,28 @@
+{
+  "response": {
+    "total_count": 3,
+    "games": [
+      {
+        "appid": 4732690,
+        "name": "Arknights: Endfield",
+        "playtime_2weeks": 2275,
+        "playtime_forever": 5815,
+        "img_icon_url": "aaa111"
+      },
+      {
+        "appid": 5037200,
+        "name": "just volleyball",
+        "playtime_2weeks": 774,
+        "playtime_forever": 1148,
+        "img_icon_url": "bbb222"
+      },
+      {
+        "appid": 230410,
+        "name": "Warframe",
+        "playtime_2weeks": 469,
+        "playtime_forever": 38185,
+        "img_icon_url": "ccc333"
+      }
+    ]
+  }
+}

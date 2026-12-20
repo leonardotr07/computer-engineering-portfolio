@@ -32,6 +32,19 @@ cache:
     appdetails-seconds: ${CACHE_TTL_APPDETAILS_SECONDS:604800}
     news-seconds: ${CACHE_TTL_NEWS_SECONDS:3600}
     owned-games-seconds: ${CACHE_TTL_OWNED_GAMES_SECONDS:3600}
+    game-search-seconds: ${CACHE_TTL_GAME_SEARCH_SECONDS:600}
+
+patchnews:
+  max-app-ids: ${PATCHNEWS_MAX_APP_IDS:20}
+  max-library-games: ${PATCHNEWS_MAX_LIBRARY_GAMES:10}
+  news-count-per-app: ${PATCHNEWS_NEWS_COUNT_PER_APP:10}
+  max-patches-per-game: ${PATCHNEWS_MAX_PATCHES_PER_GAME:5}
+  default-days: ${PATCHNEWS_DEFAULT_DAYS:30}
+  max-days: ${PATCHNEWS_MAX_DAYS:90}
+  parallelism: ${PATCHNEWS_PARALLELISM:4}
+
+game-search:
+  max-results: ${GAME_SEARCH_MAX_RESULTS:8}
 
 logging:
   level:

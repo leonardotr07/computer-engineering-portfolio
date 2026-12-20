@@ -9,6 +9,7 @@ import org.springframework.boot.context.properties.ConfigurationProperties;
 @ConfigurationProperties(prefix = "cache")
 public record CacheProperties(Ttl ttl) {
 
-	public record Ttl(long appdetailsSeconds, long newsSeconds, long ownedGamesSeconds) {
+	public record Ttl(long appdetailsSeconds, long newsSeconds, long ownedGamesSeconds,
+			long gameSearchSeconds) {
 	}
 }

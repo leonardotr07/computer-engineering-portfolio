@@ -23,6 +23,7 @@ public class CacheConfig {
 	public static final String APPDETAILS = "appdetails";
 	public static final String NEWS = "news";
 	public static final String OWNED_GAMES = "ownedGames";
+	public static final String GAME_SEARCH = "gameSearch";
 
 	private static final long MAX_ENTRIES = 10_000;
 
@@ -33,7 +34,8 @@ public class CacheConfig {
 		manager.setCaches(List.of(
 				caffeineCache(APPDETAILS, ttl.appdetailsSeconds()),
 				caffeineCache(NEWS, ttl.newsSeconds()),
-				caffeineCache(OWNED_GAMES, ttl.ownedGamesSeconds())));
+				caffeineCache(OWNED_GAMES, ttl.ownedGamesSeconds()),
+				caffeineCache(GAME_SEARCH, ttl.gameSearchSeconds())));
 		return manager;
 	}
 

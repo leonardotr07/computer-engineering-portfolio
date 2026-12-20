@@ -1,0 +1,33 @@
+{
+  "appnews": {
+    "appid": 730,
+    "newsitems": [
+      {
+        "gid": "5791234567890123456",
+        "title": "Release Notes for 12/17/2026",
+        "url": "https://store.steampowered.com/news/app/730/view/5791234567890123456",
+        "is_external_url": false,
+        "author": "Valve",
+        "contents": "<p>Today's update includes a fix for a crash &amp; several adjustments.</p><ul><li>Fixed a bug in matchmaking</li><li>Adjusted weapon economy</li></ul>",
+        "feedlabel": "Counter-Strike 2",
+        "date": 1797537600,
+        "feedname": "steam_community_announcements",
+        "feed_type": 1,
+        "appid": 730
+      },
+      {
+        "gid": "5791234567890123457",
+        "title": "Minor Update [b]hotfix[/b]",
+        "url": "https://store.steampowered.com/news/app/730/view/5791234567890123457",
+        "is_external_url": false,
+        "author": "Valve",
+        "contents": "[b]Changes[/b][list][*]Server stability improved[*]Translation fixes[/list][img]https://example.com/img.png[/img]",
+        "feedlabel": "Counter-Strike 2",
+        "date": 1797451200,
+        "feedname": "steam_community_announcements",
+        "feed_type": 1,
+        "appid": 730
+      }
+    ]
+  }
+}

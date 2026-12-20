@@ -10,6 +10,8 @@ import org.springframework.web.ErrorResponse;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
 
+import com.steamkit.shared.steam.SteamApiException;
+
 /**
  * Manejo centralizado de errores de la API.
  * Los mensajes nunca incluyen URLs de Steam (podrian filtrar la API key).
@@ -24,6 +26,16 @@ public class GlobalExceptionHandler {
 		return ResponseEntity.badRequest().body(Map.of(
 				"error", "bad_request",
 				"message", ex.getMessage() == null ? "Peticion invalida" : ex.getMessage()));
+	}
+
+	@ExceptionHandler(SteamApiException.class)
+	public ResponseEntity<Map<String, String>> handleSteamUnavailable(SteamApiException ex) {
+		log.warn("Steam no disponible: {}", ex.getMessage());
+		return ResponseEntity.status(HttpStatus.BAD_GATEWAY).body(Map.of(
+				"error", "steam_unavailable",
+				"message", ex.getMessage() == null
+						? "No se pudieron obtener datos de Steam"
+						: ex.getMessage()));
 	}
 
 	@ExceptionHandler(Exception.class)
